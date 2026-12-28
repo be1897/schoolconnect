@@ -11,31 +11,31 @@
 <body>
 
     <!-- Header and Navigation -->
-    <header>
+    <header class="main-header" id="login-header">
 
-        <h1>SchoolConnect</h1>
+        <h1 class="site-title">SchoolConnect</h1>
 
-        <p>Connecting Schools, Parents, and Students</p>
+        <p class="site-tagline">Connecting Schools, Parents, and Students</p>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="login.html">Login / Register</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="communication.html">Communication</a>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="login.html" class="nav-link active">Login / Register</a>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="communication.html" class="nav-link">Communication</a>
         </nav>
 
     </header>
 
 
-    <main>
+    <main class="login-main" id="login-main">
 
         <!-- Page Introduction -->
-        <section>
+        <section class="page-intro-section" id="page-intro">
 
-            <h2>Welcome to SchoolConnect</h2>
+            <h2 class="section-title">Welcome to SchoolConnect</h2>
 
-            <p>
+            <p class="section-description">
                 Access your account to stay connected with
                 your school and follow student academic progress.
             </p>
@@ -44,21 +44,22 @@
 
 
         <!-- Login Section -->
-        <section id="login-section">
+        <section class="login-section form-section" id="login-section">
 
-            <h2>Login to Your Account</h2>
+            <h2 class="section-title">Login to Your Account</h2>
 
             <p>
                 Already have a SchoolConnect account?
                 Enter your details below to continue.
             </p>
 
-            <form id="login-form" action="#" method="post">
+            <form class="login-form" id="login-form" action="#" method="post">
 
                 <label for="login-email">Email Address:</label>
                 <input
                     type="email"
                     id="login-email"
+                    class="form-input"
                     name="login_email"
                     placeholder="Enter your email address"
                     required
@@ -68,18 +69,19 @@
                 <input
                     type="password"
                     id="login-password"
+                    class="form-input"
                     name="login_password"
                     placeholder="Enter your password"
                     required
                 >
 
-                <button type="button" id="toggle-login-password">
+                <button type="button" class="password-toggle-btn" id="toggle-login-password">
                     Show Password
                 </button>
 
                 <label for="login-role">Login As:</label>
 
-                <select id="login-role" name="login_role" required>
+                <select id="login-role" class="form-select" name="login_role" required>
 
                     <option value="">Select your role</option>
                     <option value="parent">Parent / Guardian</option>
@@ -89,7 +91,7 @@
 
                 </select>
 
-                <div>
+                <div class="remember-me-group">
                     <input
                         type="checkbox"
                         id="remember-me"
@@ -99,19 +101,19 @@
                     <label for="remember-me">Remember Me</label>
                 </div>
 
-                <p>
+                <p class="forgot-password-link">
                     <a href="#forgot-password">
                         Forgot your password?
                     </a>
                 </p>
 
-                <button type="submit">Login</button>
+                <button type="submit" class="btn btn-primary">Login</button>
 
-                <p id="login-message" aria-live="polite"></p>
+                <p class="form-message" id="login-message" aria-live="polite"></p>
 
             </form>
 
-            <p>
+            <p class="account-prompt">
                 New to SchoolConnect?
                 <a href="#registration-section">Create an account</a>
             </p>
@@ -120,19 +122,19 @@
 
 
         <!-- Registration Section -->
-        <section id="registration-section">
+        <section class="registration-section form-section" id="registration-section">
 
-            <h2>Create a SchoolConnect Account</h2>
+            <h2 class="section-title">Create a SchoolConnect Account</h2>
 
             <p>
                 Register to become part of your school's
                 connected learning community.
             </p>
 
-            <form id="registration-form" action="#" method="post">
+            <form class="registration-form" id="registration-form" action="#" method="post">
 
                 <!-- Personal Information -->
-                <fieldset>
+                <fieldset class="form-fieldset personal-information">
 
                     <legend>Personal Information</legend>
 
@@ -140,6 +142,7 @@
                     <input
                         type="text"
                         id="fullname"
+                        class="form-input"
                         name="fullname"
                         placeholder="Enter your full name"
                         required
@@ -149,6 +152,7 @@
                     <input
                         type="email"
                         id="register-email"
+                        class="form-input"
                         name="register_email"
                         placeholder="Enter your email address"
                         required
@@ -158,6 +162,7 @@
                     <input
                         type="tel"
                         id="phone"
+                        class="form-input"
                         name="phone"
                         placeholder="Enter your phone number"
                         required
@@ -167,6 +172,7 @@
                     <input
                         type="password"
                         id="register-password"
+                        class="form-input"
                         name="register_password"
                         placeholder="Create a password"
                         required
@@ -174,6 +180,7 @@
 
                     <button
                         type="button"
+                        class="password-toggle-btn"
                         id="toggle-register-password"
                     >
                         Show Password
@@ -186,6 +193,7 @@
                     <input
                         type="password"
                         id="confirm-password"
+                        class="form-input"
                         name="confirm_password"
                         placeholder="Re-enter your password"
                         required
@@ -195,7 +203,7 @@
 
 
                 <!-- Role Selection -->
-                <fieldset>
+                <fieldset class="form-fieldset role-selection-fieldset">
 
                     <legend>Account Type</legend>
 
@@ -205,6 +213,7 @@
 
                     <select
                         id="register-role"
+                        class="form-select"
                         name="register_role"
                         required
                     >
@@ -220,7 +229,7 @@
 
 
                 <!-- Parent Information -->
-                <fieldset id="parent-information">
+                <fieldset class="form-fieldset role-information" id="parent-information">
 
                     <legend>Parent / Guardian Information</legend>
 
@@ -236,6 +245,7 @@
                     <input
                         type="text"
                         id="parent-school"
+                        class="form-input"
                         name="parent_school"
                         placeholder="Enter your child's school name"
                     >
@@ -245,6 +255,7 @@
                     <input
                         type="text"
                         id="child-name"
+                        class="form-input"
                         name="child_name"
                         placeholder="Enter your child's full name"
                     >
@@ -256,6 +267,7 @@
                     <input
                         type="text"
                         id="parent-student-id"
+                        class="form-input"
                         name="parent_student_id"
                         placeholder="Enter the student's ID"
                     >
@@ -264,7 +276,7 @@
                         Relationship to Student:
                     </label>
 
-                    <select id="relationship" name="relationship">
+                    <select id="relationship" class="form-select" name="relationship">
 
                         <option value="">Select relationship</option>
                         <option value="mother">Mother</option>
@@ -283,7 +295,7 @@
 
 
                 <!-- Teacher Information -->
-                <fieldset id="teacher-information">
+                <fieldset class="form-fieldset role-information" id="teacher-information">
 
                     <legend>Teacher Information</legend>
 
@@ -294,6 +306,7 @@
                     <input
                         type="text"
                         id="teacher-school"
+                        class="form-input"
                         name="teacher_school"
                         placeholder="Enter your school name"
                     >
@@ -305,6 +318,7 @@
                     <input
                         type="text"
                         id="teacher-id"
+                        class="form-input"
                         name="teacher_id"
                         placeholder="Enter your teacher ID"
                     >
@@ -316,6 +330,7 @@
                     <input
                         type="text"
                         id="subject"
+                        class="form-input"
                         name="subject"
                         placeholder="Example: Mathematics"
                     >
@@ -327,6 +342,7 @@
                     <input
                         type="text"
                         id="teacher-class"
+                        class="form-input"
                         name="teacher_class"
                         placeholder="Example: Grade 10A"
                     >
@@ -335,7 +351,7 @@
 
 
                 <!-- Student Information -->
-                <fieldset id="student-information">
+                <fieldset class="form-fieldset role-information" id="student-information">
 
                     <legend>Student Information</legend>
 
@@ -346,6 +362,7 @@
                     <input
                         type="text"
                         id="student-school"
+                        class="form-input"
                         name="student_school"
                         placeholder="Enter your school name"
                     >
@@ -357,6 +374,7 @@
                     <input
                         type="text"
                         id="student-id"
+                        class="form-input"
                         name="student_id"
                         placeholder="Enter your student ID"
                     >
@@ -365,7 +383,7 @@
                         Grade:
                     </label>
 
-                    <select id="student-grade" name="student_grade">
+                    <select id="student-grade" class="form-select" name="student_grade">
 
                         <option value="">Select your grade</option>
                         <option value="9">Grade 9</option>
@@ -382,6 +400,7 @@
                     <input
                         type="text"
                         id="student-class"
+                        class="form-input"
                         name="student_class"
                         placeholder="Example: 10A"
                     >
@@ -390,7 +409,7 @@
 
 
                 <!-- Terms and Conditions -->
-                <fieldset>
+                <fieldset class="form-fieldset agreement-fieldset">
 
                     <legend>Account Agreement</legend>
 
@@ -410,9 +429,9 @@
                 </fieldset>
 
 
-                <button type="submit">Create Account</button>
+                <button type="submit" class="btn btn-primary">Create Account</button>
 
-                <p id="registration-message" aria-live="polite"></p>
+                <p class="form-message" id="registration-message" aria-live="polite"></p>
 
             </form>
 
@@ -420,9 +439,9 @@
 
 
         <!-- Account Verification -->
-        <section id="account-verification">
+        <section class="verification-section info-section" id="account-verification">
 
-            <h2>Account Verification</h2>
+            <h2 class="section-title">Account Verification</h2>
 
             <p>
                 To protect student information, SchoolConnect
@@ -430,7 +449,7 @@
                 by authorized school administrators.
             </p>
 
-            <ul>
+            <ul class="verification-list">
 
                 <li>
                     <strong>Parents:</strong>
@@ -462,11 +481,11 @@
 
 
         <!-- Registration Process -->
-        <section id="registration-process">
+        <section class="registration-process-section info-section" id="registration-process">
 
-            <h2>What Happens After Registration?</h2>
+            <h2 class="section-title">What Happens After Registration?</h2>
 
-            <ol>
+            <ol class="registration-steps-list">
 
                 <li>
                     Complete the registration form with
@@ -493,9 +512,9 @@
 
 
         <!-- Forgot Password -->
-        <section id="forgot-password">
+        <section class="forgot-password-section info-section" id="forgot-password">
 
-            <h2>Forgot Your Password?</h2>
+            <h2 class="section-title">Forgot Your Password?</h2>
 
             <p>
                 If you cannot remember your password,
@@ -513,9 +532,9 @@
 
 
         <!-- Help and Support -->
-        <section id="help-support">
+        <section class="help-support-section info-section" id="help-support">
 
-            <h2>Need Help?</h2>
+            <h2 class="section-title">Need Help?</h2>
 
             <p>
                 Having trouble registering, accessing
@@ -527,7 +546,7 @@
                 for assistance.
             </p>
 
-            <a href="communication.html">
+            <a href="communication.html" class="text-link">
                 Visit Communication Page
             </a>
 
@@ -538,23 +557,23 @@
 
 
     <!-- Footer -->
-    <footer>
+    <footer class="main-footer" id="login-footer">
 
-        <h2>SchoolConnect</h2>
+        <h2 class="footer-title">SchoolConnect</h2>
 
-        <p>
+        <p class="footer-description">
             Connecting Ethiopian schools, parents,
             teachers, and students for better
             communication and education.
         </p>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="communication.html">Communication</a>
+        <nav class="footer-nav">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="about.html" class="footer-link">About</a>
+            <a href="communication.html" class="footer-link">Communication</a>
         </nav>
 
-        <p>SchoolConnect &copy; 2026. All rights reserved.</p>
+        <p class="copyright">SchoolConnect &copy; 2026. All rights reserved.</p>
 
     </footer>
 
