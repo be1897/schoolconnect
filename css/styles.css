@@ -1,0 +1,1187 @@
+
+/* =================================
+   1. GLOBAL FOUNDATION
+================================= */
+
+/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Color Variables */
+:root {
+    --primary-color: #173B57;
+    --secondary-color: #287C83;
+    --background-color: #F4F7FA;
+    --white-color: #FFFFFF;
+    --text-color: #333333;
+    --light-text-color: #666666;
+    --border-color: #E0E5EA;
+    --success-color: #2E8B57;
+    --warning-color: #E5A000;
+    --danger-color: #D9534F;
+}
+
+/* General Page Styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    line-height: 1.3;
+}
+
+/* Lists */
+ul, ol {
+    padding-left: 25px;
+}
+
+/* =================================
+   2. HEADER AND NAVIGATION
+================================= */
+
+/* Main Header */
+.main-header {
+    background-color: var(--white-color);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Header Title */
+.site-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Header Tagline */
+.site-tagline {
+    font-size: 14px;
+    color: var(--light-text-color);
+    margin-top: 3px;
+}
+
+/* Navigation Container */
+.main-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* Navigation Links */
+.nav-link {
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Hover Effect */
+.nav-link:hover {
+    color: var(--secondary-color);
+}
+
+/* Active Navigation Link */
+.nav-link.active {
+    color: var(--secondary-color);
+    font-weight: bold;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 5px;
+}
+
+
+/* =================================
+   3. CONTENT SECTIONS AND CARDS
+================================= */
+
+/* Main Content Area */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* General Section */
+section {
+    margin-bottom: 45px;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 26px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Section Descriptions */
+.section-description {
+    color: var(--light-text-color);
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 25px;
+}
+
+/* Card Containers */
+.features-container,
+.roles-container,
+.users-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* General Cards */
+.feature-card,
+.role-card,
+.user-card {
+    background-color: var(--white-color);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Card Hover Effect */
+.feature-card:hover,
+.role-card:hover,
+.user-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+/* Card Headings */
+.feature-card h3,
+.role-card h3,
+.user-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+/* Card Text */
+.feature-card p,
+.role-card p,
+.user-card p {
+    color: var(--light-text-color);
+    font-size: 15px;
+}
+
+
+/* =================================
+   4. BUTTONS AND LINKS
+================================= */
+
+/* General Button */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* Primary Button */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-color);
+}
+
+/* Primary Button Hover */
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Secondary Button Hover */
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+/* Hero Buttons Container */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* General Text Links */
+.text-link {
+    color: var(--secondary-color);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.text-link:hover {
+    color: var(--primary-color);
+}
+
+
+/* =================================
+   5. FORMS AND INPUT FIELDS
+================================= */
+
+/* Form Container */
+form {
+    width: 100%;
+}
+
+/* Form Labels */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Input Fields */
+.form-input,
+.form-select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    background-color: var(--white-color);
+    color: var(--text-color);
+}
+
+/* Input Focus */
+.form-input:focus,
+.form-select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(40, 124, 131, 0.12);
+}
+
+/* Textarea */
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Fieldsets */
+.form-fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background-color: var(--white-color);
+}
+
+/* Fieldset Legend */
+.form-fieldset legend {
+    color: var(--primary-color);
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+
+/* =================================
+   6. TABLES AND DATA RECORDS
+================================= */
+
+/* Table Container */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 25px;
+}
+
+/* General Table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Table Headings and Cells */
+.data-table th,
+.data-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Table Header */
+.data-table th {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    font-weight: bold;
+}
+
+/* Table Body */
+.data-table td {
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+/* Alternating Row Colors */
+.data-table tbody tr:nth-child(even) {
+    background-color: #F8FAFC;
+}
+
+/* Table Row Hover */
+.data-table tbody tr:hover {
+    background-color: #EAF2F5;
+}
+
+/* Remove Bottom Border from Last Row */
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =================================
+   7. FOOTER
+================================= */
+
+.main-footer {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 35px 5%;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Footer Headings */
+.footer-title {
+    color: var(--white-color);
+    margin-bottom: 10px;
+}
+
+/* Footer Description */
+.footer-description {
+    color: #DCE6ED;
+    margin-bottom: 20px;
+}
+
+/* Footer Navigation */
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* Footer Links */
+.footer-link {
+    color: var(--white-color);
+    font-size: 14px;
+}
+
+.footer-link:hover {
+    color: #8ED1D1;
+}
+
+/* Copyright */
+.copyright {
+    color: #DCE6ED;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* =================================
+   SHARED STYLES ENDS HERE
+================================= */
+
+
+/* =================================
+   8. HOMEPAGE STYLING
+================================= */
+
+/* Homepage Main Area */
+.home-main {
+    padding-top: 30px;
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: var(--white-color);
+    padding: 55px 35px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+/* Hero Main Heading */
+.hero-section h1 {
+    font-size: 38px;
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+/* Hero Subtitle */
+.hero-subtitle {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+/* Hero Description */
+.hero-description {
+    max-width: 800px;
+    margin: 0 auto 15px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--light-text-color);
+}
+
+/* Problem Section */
+.problem-section {
+    background-color: var(--white-color);
+    padding: 35px;
+    border-radius: 10px;
+}
+
+/* Problem Section Paragraphs */
+.problem-section p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+/* Features Section */
+.features-section {
+    padding: 20px 0;
+}
+
+/* Feature Card Headings */
+.feature-card h3 {
+    color: var(--secondary-color);
+}
+
+/* How It Works Section */
+.how-it-works-section {
+    background-color: var(--white-color);
+    padding: 35px;
+    border-radius: 10px;
+}
+
+/* Steps List */
+.steps-list {
+    max-width: 800px;
+    margin: 25px auto 0;
+}
+
+/* Individual Steps */
+.step-item {
+    padding: 12px 0;
+    margin-bottom: 10px;
+}
+
+/* User Roles Section */
+.roles-section {
+    padding: 20px 0;
+}
+
+/* Role Card Headings */
+.role-card h3 {
+    color: var(--secondary-color);
+}
+
+/* Benefits Section */
+.benefits-section {
+    background-color: var(--white-color);
+    padding: 35px;
+    border-radius: 10px;
+}
+
+/* Benefits List */
+.benefits-section ul {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+/* Call To Action Section */
+.cta-section {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    text-align: center;
+    padding: 45px 25px;
+    border-radius: 12px;
+}
+
+/* CTA Heading */
+.cta-section h2 {
+    color: var(--white-color);
+    margin-bottom: 15px;
+}
+
+/* CTA Description */
+.cta-section p {
+    color: #DCE6ED;
+    margin-bottom: 25px;
+}
+
+
+/* =================================
+   9. HOMEPAGE CTA IMPROVEMENTS
+================================= */
+
+/* CTA Primary Link */
+.cta-section .btn-primary {
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    border-color: var(--white-color);
+}
+
+/* CTA Button Hover */
+.cta-section .btn-primary:hover {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    border-color: var(--secondary-color);
+}
+
+/* CTA Secondary Link */
+.cta-section .text-link {
+    color: var(--white-color);
+}
+
+.cta-section .text-link:hover {
+    color: #8ED1D1;
+}
+
+
+/* =================================
+   9. HOMEPAGE CTA IMPROVEMENTS
+================================= */
+
+/* CTA Main Button */
+.cta-section .btn-primary {
+    display: inline-block;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    border: 2px solid var(--white-color);
+    margin: 15px 0;
+}
+
+/* CTA Button Hover */
+.cta-section .btn-primary:hover {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    border-color: var(--secondary-color);
+}
+
+/* CTA Secondary Link */
+.cta-section .text-link {
+    color: #8ED1D1;
+    text-decoration: underline;
+}
+
+/* CTA Secondary Link Hover */
+.cta-section .text-link:hover {
+    color: var(--white-color);
+}
+
+/* CTA Paragraph Spacing */
+.cta-section p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   10. HOMEPAGE RESPONSIVE DESIGN
+================================= */
+
+/* Tablets and smaller screens */
+@media screen and (max-width: 768px) {
+
+    /* Header */
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 4%;
+    }
+
+    .main-nav {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    /* Main Content */
+    main {
+        width: 92%;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        padding: 40px 20px;
+    }
+
+    .hero-section h1 {
+        font-size: 30px;
+    }
+
+    .hero-subtitle {
+        font-size: 20px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    /* Section Titles */
+    .section-title {
+        font-size: 23px;
+    }
+
+    /* Content Cards */
+    .features-container,
+    .roles-container,
+    .users-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    /* CTA */
+    .cta-section {
+        padding: 35px 20px;
+    }
+
+}
+
+/* Mobile phones */
+@media screen and (max-width: 480px) {
+
+    /* Header */
+    .site-title {
+        font-size: 25px;
+    }
+
+    .site-tagline {
+        font-size: 13px;
+    }
+
+    .main-nav {
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 13px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        padding: 30px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 26px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    /* Cards */
+    .features-container,
+    .roles-container,
+    .users-container {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card,
+    .role-card,
+    .user-card {
+        padding: 20px;
+    }
+
+    /* Buttons */
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    /* General Sections */
+    .problem-section,
+    .how-it-works-section,
+    .benefits-section {
+        padding: 22px 16px;
+    }
+
+    /* CTA */
+    .cta-section {
+        padding: 30px 18px;
+    }
+
+    .cta-section h2 {
+        font-size: 23px;
+    }
+
+}
+
+
+/* =================================
+   11. ABOUT PAGE STYLING
+================================= */
+
+/* About Main Area */
+.about-main {
+    padding-top: 30px;
+}
+
+/* About Introduction */
+.about-intro-section {
+    background-color: var(--white-color);
+    padding: 50px 35px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Introduction Heading */
+.about-intro-section h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+/* Introduction Description */
+.intro-description {
+    max-width: 850px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--light-text-color);
+}
+
+/* Problem Section */
+.about-main .problem-section {
+    background-color: var(--white-color);
+    padding: 35px;
+    border-radius: 10px;
+}
+
+/* Mission and Vision Sections */
+.mission-section,
+.vision-section {
+    background-color: var(--white-color);
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 5px solid var(--secondary-color);
+}
+
+.mission-section p,
+.vision-section p {
+    color: var(--light-text-color);
+    line-height: 1.8;
+}
+
+/* Objectives Section */
+.objectives-section {
+    background-color: var(--white-color);
+    padding: 35px;
+    border-radius: 10px;
+}
+
+.objectives-list {
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.objectives-list li {
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+/* About Features */
+.about-features-section {
+    padding: 20px 0;
+}
+
+/* User Roles */
+.users-section {
+    padding: 20px 0;
+}
+
+/* Responsibility Section */
+.responsibility-section {
+    background-color: #EAF2F5;
+    padding: 35px;
+    border-radius: 10px;
+}
+
+.responsibility-section p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+/* About CTA */
+.about-main .cta-section {
+    margin-top: 40px;
+}
+
+
+/* =================================
+   12. ABOUT PAGE RESPONSIVE DESIGN
+================================= */
+
+/* Tablets */
+@media screen and (max-width: 768px) {
+
+    .about-intro-section {
+        padding: 40px 25px;
+    }
+
+    .about-intro-section h1 {
+        font-size: 30px;
+    }
+
+    .intro-description {
+        font-size: 16px;
+    }
+
+    .mission-section,
+    .vision-section,
+    .objectives-section,
+    .responsibility-section {
+        padding: 25px;
+    }
+
+}
+
+/* Mobile Phones */
+@media screen and (max-width: 480px) {
+
+    .about-main {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .about-intro-section {
+        padding: 30px 18px;
+    }
+
+    .about-intro-section h1 {
+        font-size: 25px;
+    }
+
+    .intro-description {
+        font-size: 15px;
+    }
+
+    .mission-section,
+    .vision-section,
+    .objectives-section,
+    .responsibility-section {
+        padding: 20px 16px;
+    }
+
+    .objectives-list {
+        padding-left: 20px;
+    }
+
+    .responsibility-section p {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =================================
+   13. LOGIN PAGE STYLING
+================================= */
+
+/* Login Main Area */
+.login-main {
+    padding-top: 30px;
+}
+
+/* Page Introduction */
+.page-intro-section {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-intro-section .section-title {
+    margin-bottom: 12px;
+}
+
+.page-intro-section .section-description {
+    max-width: 750px;
+}
+
+/* Login and Registration Sections */
+.form-section {
+    background-color: var(--white-color);
+    padding: 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 35px;
+}
+
+/* Form Width */
+.login-form,
+.registration-form {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Form Headings */
+.form-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Account Prompt */
+.account-prompt {
+    text-align: center;
+    margin-top: 15px;
+    color: var(--light-text-color);
+}
+
+
+/* =================================
+   14. REGISTRATION FORM STYLING
+================================= */
+
+/* Fieldset Spacing */
+.registration-form .form-fieldset {
+    margin-bottom: 25px;
+}
+
+/* Fieldset Headings */
+.registration-form legend {
+    font-size: 17px;
+}
+
+/* Role Selection */
+.role-selection-fieldset {
+    text-align: center;
+}
+
+.role-selection-fieldset label {
+    display: inline-block;
+    margin: 8px 15px 8px 0;
+}
+
+/* Role-specific Information */
+.role-information {
+    margin-top: 20px;
+}
+
+/* Agreement Section */
+.agreement-fieldset {
+    padding: 20px;
+}
+
+.agreement-fieldset label {
+    display: inline;
+    font-weight: normal;
+}
+
+/* Form Messages */
+.form-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+
+/* =================================
+   15. PASSWORD AND INFORMATION STYLING
+================================= */
+
+/* Password Toggle Buttons */
+.password-toggle-btn {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--secondary-color);
+    border: none;
+    padding: 5px 0;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Remember Me */
+.remember-me-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.remember-me-group label {
+    display: inline;
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+/* Forgot Password */
+.forgot-password-link {
+    display: inline-block;
+    color: var(--secondary-color);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.forgot-password-link:hover {
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+/* Information Sections */
+.info-section {
+    background-color: var(--white-color);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.info-section h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.info-section p {
+    color: var(--light-text-color);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* Information Lists */
+.verification-list,
+.registration-steps-list {
+    padding-left: 25px;
+}
+
+.verification-list li,
+.registration-steps-list li {
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   16. LOGIN PAGE RESPONSIVE DESIGN
+================================= */
+
+/* Tablets */
+@media screen and (max-width: 768px) {
+
+    .form-section {
+        padding: 28px;
+    }
+
+    .info-section {
+        padding: 25px;
+    }
+
+    .form-section h2 {
+        font-size: 23px;
+    }
+
+}
+
+/* Mobile Phones */
+@media screen and (max-width: 480px) {
+
+    .login-main {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .page-intro-section .section-title {
+        font-size: 23px;
+    }
+
+    .page-intro-section .section-description {
+        font-size: 14px;
+    }
+
+    .form-section {
+        padding: 22px 16px;
+    }
+
+    .form-section h2 {
+        font-size: 21px;
+    }
+
+    .form-fieldset {
+        padding: 15px;
+    }
+
+    .role-selection-fieldset label {
+        display: block;
+        text-align: left;
+        margin: 12px 0;
+    }
+
+    .info-section {
+        padding: 22px 16px;
+    }
+
+    .info-section h2 {
+        font-size: 20px;
+    }
+
+    .password-toggle-btn {
+        font-size: 13px;
+    }
+
+}
+
