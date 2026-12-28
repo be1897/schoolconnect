@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login and Register | SchoolConnect</title>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header>
+
+        <h1>SchoolConnect</h1>
+
+        <p>Connecting Schools, Parents, and Students</p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login / Register</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="communication.html">Communication</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- Page Introduction -->
+        <section>
+
+            <h2>Welcome to SchoolConnect</h2>
+
+            <p>
+                Access your account to stay connected with
+                your school and follow student academic progress.
+            </p>
+
+        </section>
+
+
+        <!-- Login Section -->
+        <section id="login-section">
+
+            <h2>Login to Your Account</h2>
+
+            <p>
+                Already have a SchoolConnect account?
+                Enter your details below to continue.
+            </p>
+
+            <form id="login-form" action="#" method="post">
+
+                <label for="login-email">Email Address:</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    name="login_email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <label for="login-password">Password:</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    name="login_password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="button" id="toggle-login-password">
+                    Show Password
+                </button>
+
+                <label for="login-role">Login As:</label>
+
+                <select id="login-role" name="login_role" required>
+
+                    <option value="">Select your role</option>
+                    <option value="parent">Parent / Guardian</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="student">Student</option>
+                    <option value="admin">School Administrator</option>
+
+                </select>
+
+                <div>
+                    <input
+                        type="checkbox"
+                        id="remember-me"
+                        name="remember_me"
+                    >
+
+                    <label for="remember-me">Remember Me</label>
+                </div>
+
+                <p>
+                    <a href="#forgot-password">
+                        Forgot your password?
+                    </a>
+                </p>
+
+                <button type="submit">Login</button>
+
+                <p id="login-message" aria-live="polite"></p>
+
+            </form>
+
+            <p>
+                New to SchoolConnect?
+                <a href="#registration-section">Create an account</a>
+            </p>
+
+        </section>
+
+
+        <!-- Registration Section -->
+        <section id="registration-section">
+
+            <h2>Create a SchoolConnect Account</h2>
+
+            <p>
+                Register to become part of your school's
+                connected learning community.
+            </p>
+
+            <form id="registration-form" action="#" method="post">
+
+                <!-- Personal Information -->
+                <fieldset>
+
+                    <legend>Personal Information</legend>
+
+                    <label for="fullname">Full Name:</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label for="register-email">Email Address:</label>
+                    <input
+                        type="email"
+                        id="register-email"
+                        name="register_email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <label for="phone">Phone Number:</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+
+                    <label for="register-password">Create Password:</label>
+                    <input
+                        type="password"
+                        id="register-password"
+                        name="register_password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="toggle-register-password"
+                    >
+                        Show Password
+                    </button>
+
+                    <label for="confirm-password">
+                        Confirm Password:
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm_password"
+                        placeholder="Re-enter your password"
+                        required
+                    >
+
+                </fieldset>
+
+
+                <!-- Role Selection -->
+                <fieldset>
+
+                    <legend>Account Type</legend>
+
+                    <label for="register-role">
+                        Register As:
+                    </label>
+
+                    <select
+                        id="register-role"
+                        name="register_role"
+                        required
+                    >
+
+                        <option value="">Select your role</option>
+                        <option value="parent">Parent / Guardian</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+
+                    </select>
+
+                </fieldset>
+
+
+                <!-- Parent Information -->
+                <fieldset id="parent-information">
+
+                    <legend>Parent / Guardian Information</legend>
+
+                    <p>
+                        Provide information about the child
+                        you want to link to your account.
+                    </p>
+
+                    <label for="parent-school">
+                        School Name:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="parent-school"
+                        name="parent_school"
+                        placeholder="Enter your child's school name"
+                    >
+
+                    <label for="child-name">Child's Full Name:</label>
+
+                    <input
+                        type="text"
+                        id="child-name"
+                        name="child_name"
+                        placeholder="Enter your child's full name"
+                    >
+
+                    <label for="parent-student-id">
+                        Child's Student ID:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="parent-student-id"
+                        name="parent_student_id"
+                        placeholder="Enter the student's ID"
+                    >
+
+                    <label for="relationship">
+                        Relationship to Student:
+                    </label>
+
+                    <select id="relationship" name="relationship">
+
+                        <option value="">Select relationship</option>
+                        <option value="mother">Mother</option>
+                        <option value="father">Father</option>
+                        <option value="guardian">Guardian</option>
+                        <option value="other">Other</option>
+
+                    </select>
+
+                    <p>
+                        You can add additional children after
+                        your parent account has been approved.
+                    </p>
+
+                </fieldset>
+
+
+                <!-- Teacher Information -->
+                <fieldset id="teacher-information">
+
+                    <legend>Teacher Information</legend>
+
+                    <label for="teacher-school">
+                        School Name:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="teacher-school"
+                        name="teacher_school"
+                        placeholder="Enter your school name"
+                    >
+
+                    <label for="teacher-id">
+                        School / Teacher ID:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="teacher-id"
+                        name="teacher_id"
+                        placeholder="Enter your teacher ID"
+                    >
+
+                    <label for="subject">
+                        Subject Taught:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="Example: Mathematics"
+                    >
+
+                    <label for="teacher-class">
+                        Assigned Class:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="teacher-class"
+                        name="teacher_class"
+                        placeholder="Example: Grade 10A"
+                    >
+
+                </fieldset>
+
+
+                <!-- Student Information -->
+                <fieldset id="student-information">
+
+                    <legend>Student Information</legend>
+
+                    <label for="student-school">
+                        School Name:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="student-school"
+                        name="student_school"
+                        placeholder="Enter your school name"
+                    >
+
+                    <label for="student-id">
+                        Student ID:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="student-id"
+                        name="student_id"
+                        placeholder="Enter your student ID"
+                    >
+
+                    <label for="student-grade">
+                        Grade:
+                    </label>
+
+                    <select id="student-grade" name="student_grade">
+
+                        <option value="">Select your grade</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                        <option value="12">Grade 12</option>
+
+                    </select>
+
+                    <label for="student-class">
+                        Class / Section:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="student-class"
+                        name="student_class"
+                        placeholder="Example: 10A"
+                    >
+
+                </fieldset>
+
+
+                <!-- Terms and Conditions -->
+                <fieldset>
+
+                    <legend>Account Agreement</legend>
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required
+                    >
+
+                    <label for="terms">
+                        I confirm that the information I provided
+                        is accurate and agree to the school's
+                        account verification process.
+                    </label>
+
+                </fieldset>
+
+
+                <button type="submit">Create Account</button>
+
+                <p id="registration-message" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Account Verification -->
+        <section id="account-verification">
+
+            <h2>Account Verification</h2>
+
+            <p>
+                To protect student information, SchoolConnect
+                requires certain accounts to be verified
+                by authorized school administrators.
+            </p>
+
+            <ul>
+
+                <li>
+                    <strong>Parents:</strong>
+                    The school verifies the parent-child
+                    relationship before granting access
+                    to student records.
+                </li>
+
+                <li>
+                    <strong>Teachers:</strong>
+                    The school verifies teacher identity
+                    and assigned responsibilities.
+                </li>
+
+                <li>
+                    <strong>Students:</strong>
+                    Student identity and school information
+                    must match the school's records.
+                </li>
+
+            </ul>
+
+            <p>
+                Submitting a registration form does not
+                automatically grant access to student records.
+            </p>
+
+        </section>
+
+
+        <!-- Registration Process -->
+        <section id="registration-process">
+
+            <h2>What Happens After Registration?</h2>
+
+            <ol>
+
+                <li>
+                    Complete the registration form with
+                    accurate information.
+                </li>
+
+                <li>
+                    Submit your registration request.
+                </li>
+
+                <li>
+                    The school reviews and verifies
+                    the required information.
+                </li>
+
+                <li>
+                    Once approved, you can access the
+                    features available to your account.
+                </li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- Forgot Password -->
+        <section id="forgot-password">
+
+            <h2>Forgot Your Password?</h2>
+
+            <p>
+                If you cannot remember your password,
+                contact your school administrator
+                for assistance with account recovery.
+            </p>
+
+            <p>
+                A password recovery form and email
+                verification process can be added
+                when the platform has a backend.
+            </p>
+
+        </section>
+
+
+        <!-- Help and Support -->
+        <section id="help-support">
+
+            <h2>Need Help?</h2>
+
+            <p>
+                Having trouble registering, accessing
+                your account, or completing verification?
+            </p>
+
+            <p>
+                Contact your school administrator
+                for assistance.
+            </p>
+
+            <a href="communication.html">
+                Visit Communication Page
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>SchoolConnect</h2>
+
+        <p>
+            Connecting Ethiopian schools, parents,
+            teachers, and students for better
+            communication and education.
+        </p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="communication.html">Communication</a>
+        </nav>
+
+        <p>SchoolConnect &copy; 2026. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

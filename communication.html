@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication Center | SchoolConnect</title>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="logo">
+            <img src="images/logo.png" alt="School logo">
+            <h1>SchoolConnect</h1>
+        </div>
+
+        <nav class="main-navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="communication.html">Communication</a>
+        </nav>
+
+    </header>
+
+
+    <main class="communication-main">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-introduction">
+
+            <h2>Communication Center</h2>
+
+            <p>
+                Stay connected with your child's teachers.
+                Send messages, discuss academic progress,
+                and request meetings whenever necessary.
+            </p>
+
+        </section>
+
+
+        <!-- TEACHER DIRECTORY -->
+        <section class="teacher-directory">
+
+            <h2>Teacher Directory</h2>
+
+            <p>
+                Find your child's subject teachers and contact
+                them directly.
+            </p>
+
+            <div class="teacher-list">
+
+                <article class="teacher-card">
+
+                    
+
+                    <h3>Abebe Kebede</h3>
+
+                    <p>Subject: Mathematics</p>
+                    <p>Class: Grade 10A</p>
+                    <p>Email: abebe@example.com</p>
+
+                    <a href="#send-message">Send Message</a>
+
+                </article>
+
+
+                <article class="teacher-card">
+
+                    
+
+                    <h3>Meron Tadesse</h3>
+
+                    <p>Subject: Biology</p>
+                    <p>Class: Grade 10A</p>
+                    <p>Email: meron@example.com</p>
+
+                    <a href="#send-message">Send Message</a>
+
+                </article>
+
+
+                <article class="teacher-card">
+
+                   
+
+                    <h3>Dawit Alemu</h3>
+
+                    <p>Subject: English</p>
+                    <p>Class: Grade 10A</p>
+                    <p>Email: dawit@example.com</p>
+
+                    <a href="#send-message">Send Message</a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEND MESSAGE -->
+        <section class="message-section" id="send-message">
+
+            <h2>Send a Message</h2>
+
+            <p>
+                Contact a subject teacher about your child's
+                academic progress, attendance, or other concerns.
+            </p>
+
+            <form id="message-form" action="#" method="post">
+
+                <label for="sender-role">I am a:</label>
+
+                <select id="sender-role" name="sender_role" required>
+                    <option value="">Select your role</option>
+                    <option value="parent">Parent</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="student">Student</option>
+                </select>
+
+
+                <label for="student-name">Student Name:</label>
+
+                <input type="text" id="student-name"
+                       name="student_name"
+                       placeholder="Enter student name">
+
+
+                <label for="recipient">Select Teacher:</label>
+
+                <select id="recipient" name="recipient" required>
+                    <option value="">Choose a teacher</option>
+                    <option value="math">Abebe Kebede - Mathematics</option>
+                    <option value="biology">Meron Tadesse - Biology</option>
+                    <option value="english">Dawit Alemu - English</option>
+                </select>
+
+
+                <label for="message-subject">Message Subject:</label>
+
+                <input type="text" id="message-subject"
+                       name="subject"
+                       placeholder="Enter message subject"
+                       required>
+
+
+                <label for="message-content">Your Message:</label>
+
+                <textarea id="message-content"
+                          name="message"
+                          rows="5"
+                          placeholder="Write your message here..."
+                          required></textarea>
+
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- MESSAGE HISTORY -->
+        <section class="message-history">
+
+            <h2>Recent Messages</h2>
+
+            <p>View recent conversations and teacher responses.</p>
+
+
+            <article class="message-card">
+
+                <h3>Abebe Kebede - Mathematics Teacher</h3>
+
+                <p class="message-date">December 26, 2026</p>
+
+                <p>
+                    <strong>Your message:</strong>
+                    I would like to know more about my child's
+                    recent Mathematics performance.
+                </p>
+
+                <p>
+                    <strong>Teacher's response:</strong>
+                    Thank you for your message. I will provide
+                    an update about the student's progress.
+                </p>
+
+                <p class="message-status">Status: Replied</p>
+
+            </article>
+
+
+            <article class="message-card">
+
+                <h3>Meron Tadesse - Biology Teacher</h3>
+
+                <p class="message-date">December 27, 2026</p>
+
+                <p>
+                    <strong>Teacher's message:</strong>
+                    The student is doing well in classroom
+                    activities and participates regularly.
+                </p>
+
+                <p class="message-status">Status: Unread</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- REQUEST A MEETING -->
+        <section class="meeting-section">
+
+            <h2>Request a Meeting</h2>
+
+            <p>
+                Request a meeting with a teacher to discuss
+                academic performance, attendance, or other concerns.
+            </p>
+
+            <form id="meeting-form" action="#" method="post">
+
+                <label for="meeting-student">Student Name:</label>
+
+                <input type="text" id="meeting-student"
+                       name="student_name"
+                       placeholder="Enter student name"
+                       required>
+
+
+                <label for="meeting-teacher">Select Teacher:</label>
+
+                <select id="meeting-teacher"
+                        name="teacher"
+                        required>
+
+                    <option value="">Choose a teacher</option>
+                    <option value="math">Abebe Kebede - Mathematics</option>
+                    <option value="biology">Meron Tadesse - Biology</option>
+                    <option value="english">Dawit Alemu - English</option>
+
+                </select>
+
+
+                <label for="meeting-reason">Reason for Meeting:</label>
+
+                <select id="meeting-reason"
+                        name="reason"
+                        required>
+
+                    <option value="">Select a reason</option>
+                    <option value="academic">Academic Performance</option>
+                    <option value="attendance">Attendance Concern</option>
+                    <option value="behavior">Student Behavior</option>
+                    <option value="other">Other</option>
+
+                </select>
+
+
+                <label for="meeting-date">Preferred Date:</label>
+
+                <input type="date" id="meeting-date"
+                       name="meeting_date"
+                       required>
+
+
+                <label for="meeting-time">Preferred Time:</label>
+
+                <input type="time" id="meeting-time"
+                       name="meeting_time"
+                       required>
+
+
+                <label for="meeting-details">Additional Details:</label>
+
+                <textarea id="meeting-details"
+                          name="details"
+                          rows="4"
+                          placeholder="Explain anything the teacher should know..."></textarea>
+
+
+                <button type="submit">Request Meeting</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- MEETING STATUS -->
+        <section class="meeting-status">
+
+            <h2>Meeting Requests</h2>
+
+            <p>
+                Check the status of your meeting requests
+                and the teacher's response.
+            </p>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Teacher</th>
+                        <th>Meeting Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Teacher Response</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Abebe Kebede</td>
+                        <td>December 28, 2026</td>
+                        <td>Academic Performance</td>
+                        <td>Pending</td>
+                        <td>Waiting for confirmation</td>
+                    </tr>
+
+                    <tr>
+                        <td>Meron Tadesse</td>
+                        <td>December 30, 2026</td>
+                        <td>Attendance Concern</td>
+                        <td>Approved</td>
+                        <td>Meeting confirmed</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- NOTIFICATIONS -->
+        <section class="communication-notifications">
+
+            <h2>Notifications</h2>
+
+            <article class="notification-card">
+
+                <h3>New Teacher Reply</h3>
+
+                <p>
+                    Abebe Kebede has replied to your
+                    Mathematics message.
+                </p>
+
+            </article>
+
+
+            <article class="notification-card">
+
+                <h3>Meeting Approved</h3>
+
+                <p>
+                    Your meeting request with Meron Tadesse
+                    has been approved.
+                </p>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <p>SchoolConnect &copy; 2026. All rights reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
