@@ -1185,3 +1185,1201 @@ textarea {
 
 }
 
+
+
+
+/* =================================
+   17. DASHBOARD GENERAL STYLING
+================================= */
+
+/* Dashboard Main Area */
+.dashboard-main {
+    padding-top: 30px;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    gap: 20px;
+}
+
+/* Dashboard Header Logo Alignment */
+.dashboard-header .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-header .site-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Dashboard Introduction */
+.dashboard-intro-section {
+    background-color: var(--white-color);
+    padding: 35px;
+    border-radius: 10px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+/* Introduction Heading */
+.dashboard-intro-section .section-title {
+    margin-bottom: 12px;
+}
+
+/* Introduction Description */
+.dashboard-intro-section .section-description {
+    margin-bottom: 25px;
+}
+
+/* Dashboard Banner Image */
+.dashboard-banner-image {
+    width: 100%;
+    max-width: 700px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+/* Dashboard Sections */
+.dashboard-section {
+    background-color: var(--white-color);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Dashboard Section Headings */
+.dashboard-section .section-title {
+    text-align: left;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   18. PARENT DASHBOARD STYLING
+================================= */
+
+/* Parent Dashboard */
+.parent-dashboard {
+    margin-bottom: 40px;
+}
+
+/* Dashboard Role Title */
+.dashboard-title {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Welcome Message */
+.dashboard-welcome {
+    text-align: center;
+    color: var(--light-text-color);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Children Section */
+.children-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Child Selection */
+.children-section label {
+    margin-bottom: 8px;
+}
+
+.children-section .form-select {
+    max-width: 400px;
+}
+
+/* Student Summary */
+.student-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Student Information */
+.student-summary p {
+    background-color: var(--background-color);
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* =================================
+   19. PARENT ACADEMIC AND ATTENDANCE
+================================= */
+
+/* Academic Performance */
+.academic-performance-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Academic Results Table */
+.academic-results-table {
+    margin-top: 15px;
+}
+
+/* Table Caption */
+.academic-results-table caption {
+    padding: 12px;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-align: left;
+}
+
+/* Academic History Text */
+.section-link-text {
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+/* Attendance Section */
+.attendance-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Attendance Summary */
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Attendance Summary Items */
+.attendance-summary p {
+    background-color: var(--background-color);
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Attendance Subheading */
+.subsection-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Attendance Table */
+.attendance-table {
+    margin-top: 15px;
+}
+
+/* =================================
+   20. PARENT FEEDBACK AND ANNOUNCEMENTS
+================================= */
+
+/* Teacher Feedback Section */
+.feedback-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Feedback Cards */
+.feedback-card {
+    background-color: var(--background-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+/* Feedback Headings */
+.feedback-card h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* Feedback Text */
+.feedback-card p {
+    color: var(--light-text-color);
+    line-height: 1.7;
+}
+
+/* Announcements Section */
+.announcements-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Announcement Cards */
+.announcement-card {
+    background-color: var(--background-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+/* Announcement Headings */
+.announcement-card h4 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* Announcement Images */
+.announcement-image {
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+/* Announcement Text */
+.announcement-card p {
+    color: var(--light-text-color);
+    line-height: 1.7;
+}
+
+/* =================================
+   21. PARENT COMMUNICATION AND REPORTING
+================================= */
+
+/* Communication Section */
+.parent-dashboard .communication-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+.communication-section p,
+.meeting-section p {
+    color: var(--light-text-color);
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Communication and Meeting Buttons */
+.communication-section .btn,
+.meeting-section .btn {
+    margin-top: 5px;
+}
+
+/* Meeting Requests */
+.parent-dashboard .meeting-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Issue Reporting */
+.issue-report-section {
+    border-top: 4px solid var(--warning-color);
+}
+
+/* Issue Report Form */
+.issue-report-section .dashboard-form {
+    max-width: 750px;
+}
+
+/* Issue Description */
+.issue-report-section textarea {
+    min-height: 130px;
+}
+
+
+/* =================================
+   22. PARENT DASHBOARD RESPONSIVE DESIGN
+================================= */
+
+/* Tablet Screens */
+@media (max-width: 768px) {
+
+    .dashboard-intro-section {
+        padding: 25px 18px;
+    }
+
+    .dashboard-section {
+        padding: 22px 18px;
+    }
+
+    .dashboard-title {
+        font-size: 24px;
+    }
+
+    .student-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .attendance-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-banner-image {
+        height: 220px;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+
+    .dashboard-intro-section {
+        padding: 20px 14px;
+    }
+
+    .dashboard-section {
+        padding: 18px 14px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-title {
+        font-size: 21px;
+    }
+
+    .dashboard-welcome {
+        font-size: 14px;
+    }
+
+    .student-summary,
+    .attendance-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-banner-image {
+        height: 180px;
+    }
+
+    .dashboard-section .section-title {
+        font-size: 19px;
+    }
+
+    .feedback-card,
+    .announcement-card {
+        padding: 15px;
+    }
+
+    .announcement-image {
+        height: 170px;
+    }
+
+    .issue-report-section textarea {
+        min-height: 110px;
+    }
+}
+
+/* =================================
+   23. TEACHER DASHBOARD GENERAL STYLING
+================================= */
+
+/* Teacher Dashboard */
+.teacher-dashboard {
+    margin-bottom: 40px;
+}
+
+/* Teacher Profile */
+.teacher-profile-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Assigned Classes */
+.assigned-classes-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Dashboard Lists */
+.dashboard-list {
+    padding-left: 25px;
+    margin-top: 15px;
+}
+
+.dashboard-list li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: var(--light-text-color);
+}
+
+/* Student Directory */
+.student-directory-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Student Directory Table */
+.student-directory-table {
+    margin-top: 15px;
+}
+
+/* =================================
+   24. TEACHER ATTENDANCE AND ASSESSMENTS
+================================= */
+
+/* Attendance Management */
+.attendance-management-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Assessment Management */
+.assessment-management-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Student Feedback */
+.teacher-dashboard .student-feedback-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Attendance Entry Table */
+.attendance-entry-table {
+    margin-top: 15px;
+}
+
+/* Teacher Dashboard Forms */
+.teacher-dashboard .dashboard-form {
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+/* Form Spacing */
+.teacher-dashboard .dashboard-form .form-input,
+.teacher-dashboard .dashboard-form .form-select,
+.teacher-dashboard .dashboard-form textarea {
+    margin-bottom: 18px;
+}
+
+/* =================================
+   25. TEACHER PARENT REQUESTS
+================================= */
+
+/* Parent Requests Section */
+.parent-requests-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Parent Request Content */
+.parent-requests-section p {
+    color: var(--light-text-color);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* Parent Request Lists */
+.parent-requests-section .dashboard-list {
+    margin-bottom: 20px;
+}
+
+/* Parent Request Buttons */
+.parent-requests-section .btn {
+    margin-top: 5px;
+}
+
+/* =================================
+   26. TEACHER DASHBOARD RESPONSIVE DESIGN
+================================= */
+
+/* Tablet Screens */
+@media (max-width: 768px) {
+
+    .teacher-dashboard .dashboard-section {
+        padding: 22px 18px;
+    }
+
+    .teacher-dashboard .dashboard-list {
+        padding-left: 20px;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+
+    .teacher-dashboard .dashboard-section {
+        padding: 18px 14px;
+    }
+
+    .teacher-dashboard .dashboard-list {
+        padding-left: 18px;
+    }
+
+    .teacher-dashboard .dashboard-section .section-title {
+        font-size: 19px;
+    }
+
+    .teacher-dashboard .dashboard-form {
+        width: 100%;
+    }
+}
+
+/* =================================
+   27. STUDENT DASHBOARD GENERAL STYLING
+================================= */
+
+/* Student Dashboard */
+.student-dashboard {
+    margin-bottom: 40px;
+}
+
+/* Student Profile */
+.student-profile-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Student Results */
+.student-results-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Student Results Table */
+.student-results-table {
+    margin-top: 15px;
+}
+
+/* Student Attendance */
+.student-attendance-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Student Attendance Table */
+.student-attendance-table {
+    margin-top: 15px;
+}
+
+/* =================================
+   28. STUDENT FEEDBACK, TIMETABLE AND CALENDAR
+================================= */
+
+/* Student Feedback */
+.student-dashboard .student-feedback-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Timetable */
+.timetable-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Timetable Table */
+.timetable-table {
+    margin-top: 15px;
+}
+
+/* Calendar */
+.calendar-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Calendar List */
+.calendar-section .dashboard-list {
+    margin-top: 15px;
+}
+
+/* =================================
+   29. STUDENT ANNOUNCEMENTS AND NOTIFICATIONS
+================================= */
+
+/* Student Announcements */
+.student-dashboard .announcements-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Announcement Cards */
+.student-dashboard .announcement-card {
+    background-color: var(--background-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+/* Announcement Headings */
+.student-dashboard .announcement-card h4 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* Announcement Images */
+.student-dashboard .announcement-image {
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+/* Notification Section */
+.notifications-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Notification List */
+.notification-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+/* Individual Notifications */
+.notification-list li {
+    background-color: var(--background-color);
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: var(--light-text-color);
+}
+
+/* =================================
+   30. STUDENT DASHBOARD RESPONSIVE DESIGN
+================================= */
+
+/* Tablet Screens */
+@media (max-width: 768px) {
+
+    .student-dashboard .dashboard-section {
+        padding: 22px 18px;
+    }
+
+    .student-dashboard .announcement-image {
+        max-width: 100%;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+
+    .student-dashboard .dashboard-section {
+        padding: 18px 14px;
+    }
+
+    .student-dashboard .dashboard-section .section-title {
+        font-size: 19px;
+    }
+
+    .student-dashboard .announcement-card {
+        padding: 15px;
+    }
+
+    .student-dashboard .announcement-image {
+        height: 170px;
+    }
+
+    .student-dashboard .notification-list li {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* =================================
+   31. ADMINISTRATOR DASHBOARD GENERAL STYLING
+================================= */
+
+/* Administrator Dashboard */
+.admin-dashboard {
+    margin-bottom: 40px;
+}
+
+/* School Overview */
+.school-overview-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Overview Lists */
+.admin-dashboard .overview-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Individual Overview Items */
+.admin-dashboard .overview-list li {
+    background-color: var(--background-color);
+    padding: 18px;
+    border-radius: 8px;
+    color: var(--primary-color);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* Teacher Verification */
+.teacher-verification-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Parent Verification */
+.parent-verification-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* =================================
+   32. ADMINISTRATOR VERIFICATION, RECORDS AND ASSIGNMENTS
+================================= */
+
+/* Verification Tables */
+.verification-table {
+    margin-top: 15px;
+}
+
+/* Records Management */
+.records-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Teacher Assignments */
+.assignments-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Assignment Forms */
+.admin-dashboard .assignments-section .dashboard-form {
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+/* Assignment Form Spacing */
+.assignments-section .form-input,
+.assignments-section .form-select {
+    margin-bottom: 18px;
+}
+
+/* =================================
+   33. ADMINISTRATOR ANNOUNCEMENTS, REPORTS AND ISSUES
+================================= */
+
+/* Announcement Management */
+.announcement-management-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Announcement Management Form */
+.announcement-management-section .dashboard-form {
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+/* School Reports */
+.school-reports-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Parent Issues */
+.parent-issues-section {
+    border-top: 4px solid var(--warning-color);
+}
+
+/* Parent Issues Table */
+.parent-issues-table {
+    margin-top: 15px;
+}
+
+/* Admin Dashboard Links */
+.admin-dashboard .text-link {
+    color: var(--secondary-color);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.admin-dashboard .text-link:hover {
+    text-decoration: underline;
+}
+
+/* =================================
+   34. ADMINISTRATOR DASHBOARD RESPONSIVE DESIGN
+================================= */
+
+/* Tablet Screens */
+@media (max-width: 768px) {
+
+    .admin-dashboard .dashboard-section {
+        padding: 22px 18px;
+    }
+
+    .admin-dashboard .overview-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+
+    .admin-dashboard .dashboard-section {
+        padding: 18px 14px;
+    }
+
+    .admin-dashboard .overview-list {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard .dashboard-section .section-title {
+        font-size: 19px;
+    }
+
+    .admin-dashboard .dashboard-form {
+        width: 100%;
+    }
+}
+
+/* =================================
+   35. COMMUNICATION PAGE GENERAL STYLING
+================================= */
+
+/* Communication Main Area */
+.communication-main {
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+/* Communication Introduction */
+.communication-intro {
+    background-color: var(--white-color);
+    padding: 35px;
+    border-radius: 10px;
+    margin-bottom: 35px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+/* Introduction Heading */
+.communication-intro .section-title {
+    margin-bottom: 12px;
+}
+
+/* Introduction Description */
+.communication-intro .section-description {
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: var(--light-text-color);
+}
+
+/* Communication Sections */
+.communication-main > section {
+    background-color: var(--white-color);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Communication Section Headings */
+.communication-main > section .section-title {
+    text-align: left;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   36. TEACHER DIRECTORY AND TEACHER CARDS
+================================= */
+
+/* Teacher Directory */
+.teacher-directory-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Teacher List */
+.teacher-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* Individual Teacher Cards */
+.teacher-card {
+    background-color: var(--background-color);
+    padding: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Teacher Card Hover Effect */
+.teacher-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Teacher Name */
+.teacher-name {
+    color: var(--primary-color);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+/* Teacher Information */
+.teacher-subject,
+.teacher-class,
+.teacher-email {
+    color: var(--light-text-color);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+/* Teacher Email */
+.teacher-email {
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   37. MESSAGE FORM STYLING
+================================= */
+
+/* Message Section */
+.message-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Communication Form */
+.communication-form {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Message Form Inputs */
+.communication-form .form-input,
+.communication-form .form-select,
+.communication-form textarea {
+    margin-bottom: 18px;
+}
+
+/* Message Content Area */
+.communication-form textarea {
+    min-height: 160px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Message Form Buttons */
+.communication-form .btn {
+    margin-top: 8px;
+}
+
+/* Form Labels */
+.communication-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+
+/* =================================
+   38. MESSAGE HISTORY STYLING
+================================= */
+
+/* Message History Section */
+.message-history-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Individual Message Cards */
+.message-card {
+    background-color: var(--background-color);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+/* Message Card Headings */
+.message-card h4 {
+    color: var(--primary-color);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* Message Card Text */
+.message-card p {
+    color: var(--light-text-color);
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+/* Message Card Links */
+.message-card .text-link {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* Message Card Hover */
+.message-card:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =================================
+   39. MEETING REQUEST FORM AND STATUS
+================================= */
+
+/* Meeting Request Section */
+.meeting-section {
+    border-top: 4px solid var(--secondary-color);
+}
+
+/* Meeting Status Section */
+.meeting-status-section {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Meeting Form */
+.meeting-section .communication-form {
+    max-width: 850px;
+}
+
+/* Meeting Form Inputs */
+.meeting-section .form-input,
+.meeting-section .form-select,
+.meeting-section textarea {
+    margin-bottom: 18px;
+}
+
+/* Meeting Details Textarea */
+.meeting-section textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Meeting Status Table */
+.meeting-status-table {
+    margin-top: 15px;
+}
+
+/* Meeting Status Table Cells */
+.meeting-status-table td {
+    vertical-align: middle;
+}
+
+
+/* =================================
+   40. COMMUNICATION NOTIFICATIONS
+================================= */
+
+/* Communication Notifications Section */
+.communication-notifications {
+    background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--secondary-color);
+    padding: 22px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* Notification Heading */
+.communication-notifications h3 {
+    color: var(--primary-color);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+/* Notification Text */
+.communication-notifications p {
+    color: var(--light-text-color);
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+/* =================================
+   41. HEADER LOGO SIZING
+================================= */
+
+.main-header .logo img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.main-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Communication Navigation Spacing */
+.main-header .main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* =================================
+   42. COMMUNICATION PAGE RESPONSIVE DESIGN
+================================= */
+
+/* Tablets and Smaller Screens */
+@media screen and (max-width: 768px) {
+
+    /* Communication Main Area */
+    .communication-main {
+        width: 95%;
+    }
+
+    /* Communication Header */
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* Communication Navigation */
+    .main-header .main-navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Teacher Directory */
+    .teacher-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Communication Forms */
+    .communication-form {
+        width: 100%;
+    }
+
+    /* Meeting Status Table */
+    .meeting-status-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+}
+
+/* Mobile Phones */
+@media screen and (max-width: 480px) {
+
+    /* Communication Main Area */
+    .communication-main {
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* Teacher Directory */
+    .teacher-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* Teacher Cards */
+    .teacher-card {
+        width: 100%;
+    }
+
+    /* Communication Forms */
+    .communication-form {
+        padding: 15px;
+    }
+
+    /* Communication Buttons */
+    .communication-form .btn {
+        width: 100%;
+    }
+
+    /* Communication Notifications */
+    .communication-notifications {
+        padding: 15px;
+    }
+
+}
