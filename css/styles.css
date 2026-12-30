@@ -12,16 +12,27 @@
 
 /* Color Variables */
 :root {
-    --primary-color: #173B57;
-    --secondary-color: #287C83;
-    --background-color: #F4F7FA;
-    --white-color: #FFFFFF;
-    --text-color: #333333;
-    --light-text-color: #666666;
-    --border-color: #E0E5EA;
-    --success-color: #2E8B57;
-    --warning-color: #E5A000;
-    --danger-color: #D9534F;
+    /* Main Brand Colors */
+    --primary-color: #234B3C;
+    --secondary-color: #3F7D5A;
+    --accent-color: #C49A45;
+
+    /* Background Colors */
+    --background-color: #F6F1E7;
+    --white-color: #FFFEFA;
+    --surface-muted: #DDE8DC;
+
+    /* Text Colors */
+    --text-color: #2D332F;
+    --light-text-color: #68736B;
+
+    /* Borders */
+    --border-color: #E4DED1;
+
+    /* Status Colors */
+    --success-color: #3F8058;
+    --warning-color: #C58B32;
+    --danger-color: #C65B50;
 }
 
 /* General Page Styling */
@@ -30,6 +41,8 @@ body {
     background-color: var(--background-color);
     color: var(--text-color);
     line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 /* Images */
@@ -62,32 +75,53 @@ ul, ol {
 
 /* Main Header */
 .main-header {
-    background-color: var(--white-color);
-    padding: 20px 5%;
+    background-color: var(--primary-color);
+    padding: 18px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-    border-bottom: 1px solid var(--border-color);
+    gap: 20px;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+/* Header Brand */
+.header-brand,
+.main-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Header Logo */
+.site-logo,
+.main-header .logo img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid var(--accent-color);
 }
 
 /* Header Title */
-.site-title {
+.site-title,
+.main-header .logo h1 {
     font-size: 28px;
     font-weight: bold;
-    color: var(--primary-color);
+    color: var(--white-color);
 }
 
 /* Header Tagline */
 .site-tagline {
     font-size: 14px;
-    color: var(--light-text-color);
+    color: var(--surface-muted);
     margin-top: 3px;
 }
 
 /* Navigation Container */
-.main-nav {
+.main-nav,
+.main-header .main-navigation {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -95,23 +129,26 @@ ul, ol {
 }
 
 /* Navigation Links */
-.nav-link {
-    color: var(--text-color);
+.nav-link,
+.main-navigation a {
+    color: var(--white-color);
     font-size: 15px;
     font-weight: 500;
     transition: color 0.3s ease;
 }
 
 /* Hover Effect */
-.nav-link:hover {
-    color: var(--secondary-color);
+.nav-link:hover,
+.main-navigation a:hover {
+    color: var(--accent-color);
 }
 
 /* Active Navigation Link */
-.nav-link.active {
-    color: var(--secondary-color);
+.nav-link.active,
+.main-navigation a.active {
+    color: var(--accent-color);
     font-weight: bold;
-    border-bottom: 2px solid var(--secondary-color);
+    border-bottom: 2px solid var(--accent-color);
     padding-bottom: 5px;
 }
 
@@ -125,18 +162,18 @@ main {
     width: 90%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 40px 0;
+    padding: 45px 0;
 }
 
 /* General Section */
 section {
-    margin-bottom: 45px;
+    margin-bottom: 50px;
 }
 
 /* Section Titles */
 .section-title {
-    font-size: 26px;
-    margin-bottom: 15px;
+    font-size: 28px;
+    margin-bottom: 18px;
     text-align: center;
 }
 
@@ -145,7 +182,8 @@ section {
     color: var(--light-text-color);
     text-align: center;
     max-width: 750px;
-    margin: 0 auto 25px;
+    margin: 0 auto 30px;
+    line-height: 1.8;
 }
 
 /* Card Containers */
@@ -162,10 +200,11 @@ section {
 .role-card,
 .user-card {
     background-color: var(--white-color);
-    padding: 25px;
+    padding: 28px;
     border: 1px solid var(--border-color);
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--secondary-color);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(35, 75, 60, 0.07);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -174,7 +213,7 @@ section {
 .role-card:hover,
 .user-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 9px 22px rgba(35, 75, 60, 0.12);
 }
 
 /* Card Headings */
@@ -182,7 +221,8 @@ section {
 .role-card h3,
 .user-card h3 {
     font-size: 19px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    color: var(--primary-color);
 }
 
 /* Card Text */
@@ -191,8 +231,8 @@ section {
 .user-card p {
     color: var(--light-text-color);
     font-size: 15px;
+    line-height: 1.7;
 }
-
 
 /* =================================
    4. BUTTONS AND LINKS
@@ -201,8 +241,8 @@ section {
 /* General Button */
 .btn {
     display: inline-block;
-    padding: 12px 24px;
-    border-radius: 6px;
+    padding: 13px 26px;
+    border-radius: 8px;
     font-size: 15px;
     font-weight: bold;
     text-align: center;
@@ -222,6 +262,7 @@ section {
 .btn-primary:hover {
     background-color: var(--secondary-color);
     border-color: var(--secondary-color);
+    transform: translateY(-2px);
 }
 
 /* Secondary Button */
@@ -235,12 +276,14 @@ section {
 .btn-secondary:hover {
     background-color: var(--primary-color);
     color: var(--white-color);
+    transform: translateY(-2px);
 }
 
 /* Hero Buttons Container */
 .hero-buttons {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    align-items: center;
     flex-wrap: wrap;
     gap: 15px;
     margin-top: 25px;
@@ -270,9 +313,10 @@ form {
 /* Form Labels */
 label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
     font-weight: 600;
     color: var(--primary-color);
+    font-size: 14px;
 }
 
 /* Input Fields */
@@ -280,14 +324,15 @@ label {
 .form-select,
 textarea {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 18px;
+    padding: 13px 14px;
+    margin-bottom: 20px;
     border: 1px solid var(--border-color);
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 15px;
     font-family: inherit;
     background-color: var(--white-color);
     color: var(--text-color);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Input Focus */
@@ -296,20 +341,27 @@ textarea {
 textarea:focus {
     outline: none;
     border-color: var(--secondary-color);
-    box-shadow: 0 0 0 3px rgba(40, 124, 131, 0.12);
+    box-shadow: 0 0 0 3px rgba(63, 125, 90, 0.15);
+}
+
+/* Placeholder Text */
+.form-input::placeholder,
+textarea::placeholder {
+    color: var(--light-text-color);
+    opacity: 0.8;
 }
 
 /* Textarea */
 textarea {
-    min-height: 120px;
+    min-height: 130px;
     resize: vertical;
 }
 
 /* Fieldsets */
 .form-fieldset {
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 20px;
+    border-radius: 10px;
+    padding: 24px;
     margin-bottom: 25px;
     background-color: var(--white-color);
 }
@@ -318,8 +370,10 @@ textarea {
 .form-fieldset legend {
     color: var(--primary-color);
     font-weight: bold;
-    padding: 0 8px;
+    padding: 0 10px;
 }
+
+
 
 
 /* =================================
@@ -338,14 +392,15 @@ textarea {
     width: 100%;
     border-collapse: collapse;
     background-color: var(--white-color);
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
+    box-shadow: 0 3px 12px rgba(35, 75, 60, 0.06);
 }
 
 /* Table Headings and Cells */
 .data-table th,
 .data-table td {
-    padding: 14px 16px;
+    padding: 15px 16px;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
 }
@@ -355,6 +410,8 @@ textarea {
     background-color: var(--primary-color);
     color: var(--white-color);
     font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.2px;
 }
 
 /* Table Body */
@@ -365,18 +422,20 @@ textarea {
 
 /* Alternating Row Colors */
 .data-table tbody tr:nth-child(even) {
-    background-color: #F8FAFC;
+    background-color: var(--surface-muted);
 }
 
 /* Table Row Hover */
 .data-table tbody tr:hover {
-    background-color: #EAF2F5;
+    background-color: #E8EBDD;
 }
 
 /* Remove Bottom Border from Last Row */
 .data-table tbody tr:last-child td {
     border-bottom: none;
 }
+
+
 
 
 /* =================================
@@ -386,52 +445,62 @@ textarea {
 .main-footer {
     background-color: var(--primary-color);
     color: var(--white-color);
-    padding: 35px 5%;
+    padding: 45px 5% 25px;
     text-align: center;
-    margin-top: 40px;
+    margin-top: 50px;
+    border-top: 4px solid var(--accent-color);
 }
 
 /* Footer Headings */
 .footer-title {
     color: var(--white-color);
-    margin-bottom: 10px;
+    font-size: 24px;
+    margin-bottom: 12px;
 }
 
 /* Footer Description */
 .footer-description {
-    color: #DCE6ED;
-    margin-bottom: 20px;
+    color: var(--surface-muted);
+    max-width: 550px;
+    margin: 0 auto 22px;
+    line-height: 1.7;
 }
 
 /* Footer Navigation */
 .footer-nav {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 20px;
+    gap: 24px;
+    margin-bottom: 22px;
 }
 
 /* Footer Links */
 .footer-link {
     color: var(--white-color);
     font-size: 14px;
+    transition: color 0.3s ease;
 }
 
 .footer-link:hover {
-    color: #8ED1D1;
+    color: var(--accent-color);
 }
 
 /* Copyright */
 .copyright {
-    color: #DCE6ED;
+    color: var(--surface-muted);
     font-size: 13px;
-    margin-top: 20px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 254, 250, 0.2);
 }
+
 
 /* =================================
    SHARED STYLES ENDS HERE
 ================================= */
+
 
 
 /* =================================
@@ -445,18 +514,30 @@ textarea {
 
 /* Hero Section */
 .hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
     background-color: var(--white-color);
-    padding: 55px 35px;
+    padding: 55px 45px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
-    text-align: center;
     margin-bottom: 55px;
+    text-align: left;
+}
+
+/* Hero Content */
+.hero-content {
+    flex: 1;
 }
 
 /* Hero Main Heading */
-.hero-section h1 {
+.hero-section .section-title {
     font-size: 38px;
-    max-width: 800px;
-    margin: 0 auto 20px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    text-align: left;
 }
 
 /* Hero Subtitle */
@@ -469,21 +550,33 @@ textarea {
 
 /* Hero Description */
 .hero-description {
-    max-width: 800px;
-    margin: 0 auto 15px;
+    margin-bottom: 15px;
     font-size: 17px;
     line-height: 1.8;
     color: var(--light-text-color);
+}
+
+/* Hero Image */
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
 }
 
 /* Problem Section */
 .problem-section {
     background-color: var(--white-color);
     padding: 35px;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
 }
 
-/* Problem Section Paragraphs */
 .problem-section p {
     margin-bottom: 15px;
     line-height: 1.8;
@@ -494,7 +587,6 @@ textarea {
     padding: 20px 0;
 }
 
-/* Feature Card Headings */
 .feature-card h3 {
     color: var(--secondary-color);
 }
@@ -503,6 +595,7 @@ textarea {
 .how-it-works-section {
     background-color: var(--white-color);
     padding: 35px;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
 }
 
@@ -512,7 +605,6 @@ textarea {
     margin: 25px auto 0;
 }
 
-/* Individual Steps */
 .step-item {
     padding: 12px 0;
     margin-bottom: 10px;
@@ -523,7 +615,6 @@ textarea {
     padding: 20px 0;
 }
 
-/* Role Card Headings */
 .role-card h3 {
     color: var(--secondary-color);
 }
@@ -532,10 +623,10 @@ textarea {
 .benefits-section {
     background-color: var(--white-color);
     padding: 35px;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
 }
 
-/* Benefits List */
 .benefits-section ul {
     max-width: 800px;
     margin: 20px auto;
@@ -550,45 +641,16 @@ textarea {
     border-radius: 12px;
 }
 
-/* CTA Heading */
 .cta-section h2 {
     color: var(--white-color);
     margin-bottom: 15px;
 }
 
-/* CTA Description */
 .cta-section p {
-    color: #DCE6ED;
+    color: var(--surface-muted);
     margin-bottom: 25px;
 }
 
-
-/* =================================
-   9. HOMEPAGE CTA IMPROVEMENTS
-================================= */
-
-/* CTA Primary Link */
-.cta-section .btn-primary {
-    background-color: var(--white-color);
-    color: var(--primary-color);
-    border-color: var(--white-color);
-}
-
-/* CTA Button Hover */
-.cta-section .btn-primary:hover {
-    background-color: var(--secondary-color);
-    color: var(--white-color);
-    border-color: var(--secondary-color);
-}
-
-/* CTA Secondary Link */
-.cta-section .text-link {
-    color: var(--white-color);
-}
-
-.cta-section .text-link:hover {
-    color: #8ED1D1;
-}
 
 
 /* =================================
@@ -613,11 +675,10 @@ textarea {
 
 /* CTA Secondary Link */
 .cta-section .text-link {
-    color: #8ED1D1;
+    color: var(--accent-color);
     text-decoration: underline;
 }
 
-/* CTA Secondary Link Hover */
 .cta-section .text-link:hover {
     color: var(--white-color);
 }
@@ -627,6 +688,8 @@ textarea {
     margin-bottom: 20px;
     line-height: 1.8;
 }
+
+
 
 
 /* =================================
@@ -655,11 +718,21 @@ textarea {
 
     /* Hero Section */
     .hero-section {
-        padding: 40px 20px;
+        flex-direction: column;
+        padding: 40px 25px;
+        gap: 30px;
     }
 
-    .hero-section h1 {
+    .hero-section .section-title {
         font-size: 30px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 300px;
     }
 
     .hero-subtitle {
@@ -687,10 +760,9 @@ textarea {
     .cta-section {
         padding: 35px 20px;
     }
-
 }
 
-/* Mobile phones */
+/* Mobile Phones */
 @media screen and (max-width: 480px) {
 
     /* Header */
@@ -715,12 +787,16 @@ textarea {
         padding: 30px 15px;
     }
 
-    .hero-section h1 {
+    .hero-section .section-title {
         font-size: 26px;
     }
 
     .hero-subtitle {
         font-size: 18px;
+    }
+
+    .hero-image img {
+        height: 230px;
     }
 
     /* Cards */
@@ -761,8 +837,8 @@ textarea {
     .cta-section h2 {
         font-size: 23px;
     }
-
 }
+
 
 
 /* =================================
@@ -778,6 +854,7 @@ textarea {
 .about-intro-section {
     background-color: var(--white-color);
     padding: 50px 35px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     text-align: center;
     margin-bottom: 40px;
@@ -802,6 +879,7 @@ textarea {
 .about-main .problem-section {
     background-color: var(--white-color);
     padding: 35px;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
 }
 
@@ -810,8 +888,9 @@ textarea {
 .vision-section {
     background-color: var(--white-color);
     padding: 30px;
-    border-radius: 10px;
+    border: 1px solid var(--border-color);
     border-left: 5px solid var(--secondary-color);
+    border-radius: 10px;
 }
 
 .mission-section p,
@@ -824,6 +903,7 @@ textarea {
 .objectives-section {
     background-color: var(--white-color);
     padding: 35px;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
 }
 
@@ -849,7 +929,7 @@ textarea {
 
 /* Responsibility Section */
 .responsibility-section {
-    background-color: #EAF2F5;
+    background-color: var(--surface-muted);
     padding: 35px;
     border-radius: 10px;
 }
@@ -863,6 +943,8 @@ textarea {
 .about-main .cta-section {
     margin-top: 40px;
 }
+
+
 
 
 /* =================================
@@ -931,6 +1013,7 @@ textarea {
 }
 
 
+
 /* =================================
    13. LOGIN PAGE STYLING
 ================================= */
@@ -957,10 +1040,10 @@ textarea {
 /* Login and Registration Sections */
 .form-section {
     background-color: var(--white-color);
-    padding: 35px;
+    padding: 40px;
     border: 1px solid var(--border-color);
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(35, 75, 60, 0.07);
     margin-bottom: 35px;
 }
 
@@ -974,7 +1057,8 @@ textarea {
 /* Form Headings */
 .form-section h2 {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+    color: var(--primary-color);
 }
 
 /* Account Prompt */
@@ -983,6 +1067,7 @@ textarea {
     margin-top: 15px;
     color: var(--light-text-color);
 }
+
 
 
 /* =================================
@@ -997,11 +1082,13 @@ textarea {
 /* Fieldset Headings */
 .registration-form legend {
     font-size: 17px;
+    color: var(--primary-color);
 }
 
 /* Role Selection */
 .role-selection-fieldset {
     text-align: center;
+    background-color: var(--surface-muted);
 }
 
 .role-selection-fieldset label {
@@ -1027,10 +1114,13 @@ textarea {
 /* Form Messages */
 .form-message {
     margin-top: 15px;
-    padding: 12px;
-    border-radius: 6px;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     font-size: 14px;
+    line-height: 1.6;
 }
+
 
 
 /* =================================
@@ -1183,7 +1273,15 @@ textarea {
         font-size: 13px;
     }
 
+     /* Prevent form fields from overflowing */
+    .form-input,
+    .form-select,
+    textarea {
+        max-width: 100%;
+    }
+
 }
+
 
 
 
@@ -1212,16 +1310,19 @@ textarea {
 .dashboard-header .site-logo {
     width: 60px;
     height: 60px;
-    object-fit: contain;
+    object-fit: cover;
+    border-radius: 50%;
     display: block;
     flex-shrink: 0;
+    border: 2px solid var(--accent-color);
 }
 
 /* Dashboard Introduction */
 .dashboard-intro-section {
     background-color: var(--white-color);
-    padding: 35px;
-    border-radius: 10px;
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
     margin-bottom: 35px;
     text-align: center;
 }
@@ -1251,9 +1352,9 @@ textarea {
     background-color: var(--white-color);
     padding: 30px;
     border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: 12px;
     margin-bottom: 30px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 14px rgba(35, 75, 60, 0.06);
 }
 
 /* Dashboard Section Headings */
@@ -1262,6 +1363,8 @@ textarea {
     font-size: 22px;
     margin-bottom: 20px;
 }
+
+
 
 /* =================================
    18. PARENT DASHBOARD STYLING
@@ -1305,19 +1408,22 @@ textarea {
 .student-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
+    gap: 18px;
     margin-top: 20px;
 }
 
 /* Student Information */
 .student-summary p {
-    background-color: var(--background-color);
-    padding: 15px;
-    border-radius: 6px;
+    background-color: var(--surface-muted);
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
     color: var(--primary-color);
 }
+
+
 
 /* =================================
    19. PARENT ACADEMIC AND ATTENDANCE
@@ -1357,14 +1463,15 @@ textarea {
 .attendance-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 15px;
+    gap: 18px;
     margin-bottom: 25px;
 }
 
 /* Attendance Summary Items */
 .attendance-summary p {
-    background-color: var(--background-color);
+    background-color: var(--surface-muted);
     padding: 18px;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     text-align: center;
     font-weight: bold;
@@ -1382,6 +1489,8 @@ textarea {
     margin-top: 15px;
 }
 
+
+
 /* =================================
    20. PARENT FEEDBACK AND ANNOUNCEMENTS
 ================================= */
@@ -1393,11 +1502,12 @@ textarea {
 
 /* Feedback Cards */
 .feedback-card {
-    background-color: var(--background-color);
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 15px;
+    background-color: var(--surface-muted);
+    padding: 22px;
+    border: 1px solid var(--border-color);
     border-left: 4px solid var(--secondary-color);
+    border-radius: 8px;
+    margin-bottom: 18px;
 }
 
 /* Feedback Headings */
@@ -1419,8 +1529,9 @@ textarea {
 
 /* Announcement Cards */
 .announcement-card {
-    background-color: var(--background-color);
-    padding: 20px;
+    background-color: var(--surface-muted);
+    padding: 22px;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     margin-bottom: 18px;
 }
@@ -1446,6 +1557,8 @@ textarea {
     color: var(--light-text-color);
     line-height: 1.7;
 }
+
+
 
 /* =================================
    21. PARENT COMMUNICATION AND REPORTING
@@ -1488,6 +1601,7 @@ textarea {
 .issue-report-section textarea {
     min-height: 130px;
 }
+
 
 
 /* =================================
@@ -1783,7 +1897,7 @@ textarea {
 
 /* Announcement Cards */
 .student-dashboard .announcement-card {
-    background-color: var(--background-color);
+    background-color: var(--surface-muted);
     padding: 20px;
     border-radius: 8px;
     margin-bottom: 18px;
@@ -1819,7 +1933,7 @@ textarea {
 
 /* Individual Notifications */
 .notification-list li {
-    background-color: var(--background-color);
+   background-color: var(--surface-muted);
     padding: 15px;
     border-radius: 6px;
     margin-bottom: 10px;
@@ -1893,7 +2007,7 @@ textarea {
 
 /* Individual Overview Items */
 .admin-dashboard .overview-list li {
-    background-color: var(--background-color);
+   background-color: var(--surface-muted);
     padding: 18px;
     border-radius: 8px;
     color: var(--primary-color);
@@ -2087,7 +2201,7 @@ textarea {
 
 /* Individual Teacher Cards */
 .teacher-card {
-    background-color: var(--background-color);
+    background-color: var(--surface-muted);
     padding: 22px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
@@ -2177,7 +2291,7 @@ textarea {
 
 /* Individual Message Cards */
 .message-card {
-    background-color: var(--background-color);
+    background-color: var(--surface-muted);
     padding: 20px;
     border-radius: 8px;
     border-left: 4px solid var(--secondary-color);
@@ -2285,23 +2399,28 @@ textarea {
    41. HEADER LOGO SIZING
 ================================= */
 
-.main-header .logo img {
+/* Communication Header Logo */
+.main-header .site-logo {
     width: 60px;
     height: 60px;
-    object-fit: contain;
+    object-fit: cover;
+    border-radius: 50%;
     flex-shrink: 0;
+    border: 2px solid var(--accent-color);
 }
 
-.main-header .logo {
+/* Communication Header Brand */
+.main-header .header-brand {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-/* Communication Navigation Spacing */
-.main-header .main-navigation {
+/* Communication Navigation */
+.main-header .main-nav {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 25px;
 }
 
@@ -2324,7 +2443,7 @@ textarea {
     }
 
     /* Communication Navigation */
-    .main-header .main-navigation {
+    .main-header .main-nav{
         flex-wrap: wrap;
         justify-content: center;
         gap: 15px;
