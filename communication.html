@@ -56,67 +56,25 @@
 
         </section>
 
+   <!-- COMMUNICATION GUIDELINES -->
+<section class="communication-guidelines">
 
-        <!-- TEACHER DIRECTORY -->
-        <section class="teacher-directory">
+    <h2>Communication Guidelines</h2>
 
-            <h2>Teacher Directory</h2>
+    <p>
+        SchoolConnect helps parents, teachers, and students
+        communicate about academic progress and school activities.
+    </p>
 
-            <p>
-                Find your child's subject teachers and contact
-                them directly.
-            </p>
+    <ul>
+        <li>Use respectful language when sending messages.</li>
+        <li>Include a clear subject in every message.</li>
+        <li>Contact teachers about academic progress and student concerns.</li>
+        <li>Provide accurate details when requesting a meeting.</li>
+        <li>Allow teachers time to respond to messages.</li>
+    </ul>
 
-            <div class="teacher-list">
-
-                <article class="teacher-card">
-
-                    
-
-                    <h3>Abebe Kebede</h3>
-
-                    <p>Subject: Mathematics</p>
-                    <p>Class: Grade 10A</p>
-                    <p>Email: abebe@example.com</p>
-
-                    <a href="#send-message">Send Message</a>
-
-                </article>
-
-
-                <article class="teacher-card">
-
-                    
-
-                    <h3>Meron Tadesse</h3>
-
-                    <p>Subject: Biology</p>
-                    <p>Class: Grade 10A</p>
-                    <p>Email: meron@example.com</p>
-
-                    <a href="#send-message">Send Message</a>
-
-                </article>
-
-
-                <article class="teacher-card">
-
-                   
-
-                    <h3>Dawit Alemu</h3>
-
-                    <p>Subject: English</p>
-                    <p>Class: Grade 10A</p>
-                    <p>Email: dawit@example.com</p>
-
-                    <a href="#send-message">Send Message</a>
-
-                </article>
-
-            </div>
-
-        </section>
-
+</section>
 
         <!-- SEND MESSAGE -->
         <section class="message-section" id="send-message">
@@ -182,53 +140,17 @@
 
 
         <!-- MESSAGE HISTORY -->
-        <section class="message-history">
+       <section class="message-history-section">
 
-            <h2>Recent Messages</h2>
+    <h2>Recent Messages</h2>
 
-            <p>View recent conversations and teacher responses.</p>
+    <p>View recent conversations and teacher responses.</p>
 
+    <div id="message-history">
+        <!-- Messages will be displayed here using JavaScript -->
+    </div>
 
-            <article class="message-card">
-
-                <h3>Abebe Kebede - Mathematics Teacher</h3>
-
-                <p class="message-date">December 26, 2026</p>
-
-                <p>
-                    <strong>Your message:</strong>
-                    I would like to know more about my child's
-                    recent Mathematics performance.
-                </p>
-
-                <p>
-                    <strong>Teacher's response:</strong>
-                    Thank you for your message. I will provide
-                    an update about the student's progress.
-                </p>
-
-                <p class="message-status">Status: Replied</p>
-
-            </article>
-
-
-            <article class="message-card">
-
-                <h3>Meron Tadesse - Biology Teacher</h3>
-
-                <p class="message-date">December 27, 2026</p>
-
-                <p>
-                    <strong>Teacher's message:</strong>
-                    The student is doing well in classroom
-                    activities and participates regularly.
-                </p>
-
-                <p class="message-status">Status: Unread</p>
-
-            </article>
-
-        </section>
+</section>
 
 
         <!-- REQUEST A MEETING -->
@@ -331,25 +253,9 @@
                     </tr>
                 </thead>
 
-                <tbody>
-
-                    <tr>
-                        <td>Abebe Kebede</td>
-                        <td>December 28, 2026</td>
-                        <td>Academic Performance</td>
-                        <td>Pending</td>
-                        <td>Waiting for confirmation</td>
-                    </tr>
-
-                    <tr>
-                        <td>Meron Tadesse</td>
-                        <td>December 30, 2026</td>
-                        <td>Attendance Concern</td>
-                        <td>Approved</td>
-                        <td>Meeting confirmed</td>
-                    </tr>
-
-                </tbody>
+                <tbody id="meeting-status-body">
+    <!-- Meeting requests will appear here -->
+</tbody>
 
             </table>
 
@@ -357,34 +263,15 @@
 
 
         <!-- NOTIFICATIONS -->
-        <section class="communication-notifications">
+<section class="communication-notifications">
 
-            <h2>Notifications</h2>
+    <h2>Notifications</h2>
 
-            <article class="notification-card">
+    <div id="communication-notifications-list">
+        <!-- Notifications will appear here using JavaScript -->
+    </div>
 
-                <h3>New Teacher Reply</h3>
-
-                <p>
-                    Abebe Kebede has replied to your
-                    Mathematics message.
-                </p>
-
-            </article>
-
-
-            <article class="notification-card">
-
-                <h3>Meeting Approved</h3>
-
-                <p>
-                    Your meeting request with Meron Tadesse
-                    has been approved.
-                </p>
-
-            </article>
-
-        </section>
+</section>
 
     </main>
     <!-- FOOTER -->
@@ -410,6 +297,9 @@
     </p>
 
 </footer>
+
+ <!-- JavaScript -->
+    <script src="js/script.js"></script>
 
 </body>
 

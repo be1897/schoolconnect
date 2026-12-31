@@ -42,7 +42,7 @@
         <p class="user-actions">
             <a href="#notifications" class="header-action-link">Notifications</a> |
             <a href="#my-profile" class="header-action-link">My Profile</a> |
-            <a href="login.html" class="header-action-link">Logout</a>
+           <a href="login.html" class="header-action-link" id="logout-link">Logout</a>
         </p>
     </div>
 
@@ -80,87 +80,57 @@
             <p class="dashboard-welcome">Welcome, Parent!</p>
 
 
-            <!-- CHILDREN -->
-            <section class="dashboard-section children-section" id="children-section">
+          
+<!-- CHILDREN -->
+<section class="dashboard-section children-section" id="children-section">
 
-                <h3 class="section-title">My Children</h3>
+    <h3 class="section-title">My Children</h3>
 
-                <label for="child-select">Select Child:</label>
+    <label for="child-select">Select Child:</label>
 
-                <select id="child-select" class="form-select">
-                    <option>Sarah Bekele</option>
-                    <option>Other Child</option>
-                </select>
+    <select id="child-select" class="form-select">
+        <option value="">No children registered yet</option>
+    </select>
 
-                <div class="student-summary">
-                    <p>Student ID: ST1025</p>
-                    <p>Grade: 10</p>
-                    <p>Class: 10A</p>
-                </div>
+    <div class="student-summary">
+        <p id="child-student-id">Student ID: </p>
+        <p id="child-grade">Grade: </p>
+        <p id="child-class">Class: </p>
+    </div>
 
-            </section>
+</section>
 
 
-            <!-- ACADEMIC PERFORMANCE -->
-            <section class="dashboard-section academic-performance-section" id="parent-academic-performance">
 
-                <h3 class="section-title">Academic Performance</h3>
+         <!-- ACADEMIC PERFORMANCE -->
+<section class="dashboard-section academic-performance-section" id="parent-academic-performance">
 
-                <table class="data-table academic-results-table">
+    <h3 class="section-title">Academic Performance</h3>
 
-                    <caption>Student Academic Results</caption>
+    <table class="data-table academic-results-table">
 
-                    <thead>
-                        <tr>
-                            <th>Subject</th>
-                            <th>Test</th>
-                            <th>Assignment</th>
-                            <th>Final Exam</th>
-                            <th>Overall Result</th>
-                        </tr>
-                    </thead>
+        <caption>Student Academic Results</caption>
 
-                    <tbody>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Assessment Type</th>
+                <th>Mark</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
 
-                        <tr>
-                            <td>Mathematics</td>
-                            <td>18/20</td>
-                            <td>9/10</td>
-                            <td>75/100</td>
-                            <td>85%</td>
-                        </tr>
+        <tbody id="parent-results-body">
 
-                        <tr>
-                            <td>English</td>
-                            <td>16/20</td>
-                            <td>8/10</td>
-                            <td>82/100</td>
-                            <td>84%</td>
-                        </tr>
+            <tr>
+                <td colspan="4">No academic results available yet.</td>
+            </tr>
 
-                        <tr>
-                            <td>Biology</td>
-                            <td>17/20</td>
-                            <td>10/10</td>
-                            <td>80/100</td>
-                            <td>85%</td>
-                        </tr>
+        </tbody>
 
-                        <tr>
-                            <td>Physics</td>
-                            <td>15/20</td>
-                            <td>9/10</td>
-                            <td>78/100</td>
-                            <td>82%</td>
-                        </tr>
+    </table>
 
-                    </tbody>
-
-                </table>
-
-                <p class="section-link-text">View academic performance history.</p>
-
-            </section>
+</section>
 
 
             <!-- SUBJECT ATTENDANCE -->
@@ -168,11 +138,11 @@
 
                 <h3 class="section-title">Attendance Overview</h3>
 
-                <div class="attendance-summary">
-                    <p>Present: 85</p>
-                    <p>Absent: 5</p>
-                    <p>Late: 3</p>
-                </div>
+               <div class="attendance-summary">
+    <p>Present: <span id="parent-present-count">0</span></p>
+    <p>Absent: <span id="parent-absent-count">0</span></p>
+    <p>Late: <span id="parent-late-count">0</span></p>
+</div>
 
                 <h4 class="subsection-title">Subject Attendance History</h4>
 
@@ -187,82 +157,39 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>December 20, 2026</td>
-                            <td>Mathematics</td>
-                            <td>Abebe Kebede</td>
-                            <td>Present</td>
-                        </tr>
-
-                        <tr>
-                            <td>December 21, 2026</td>
-                            <td>English</td>
-                            <td>Meron Tadesse</td>
-                            <td>Absent</td>
-                        </tr>
-
-                        <tr>
-                            <td>December 22, 2026</td>
-                            <td>Biology</td>
-                            <td>Hana Tesfaye</td>
-                            <td>Present</td>
-                        </tr>
-
-                    </tbody>
+                <tbody id="parent-attendance-body">
+    <!-- Attendance records will appear here -->
+</tbody>
 
                 </table>
 
             </section>
 
 
-            <!-- TEACHER FEEDBACK -->
-            <section class="dashboard-section feedback-section" id="parent-feedback">
+          <!-- TEACHER FEEDBACK -->
+<section class="dashboard-section feedback-section" id="parent-feedback">
 
-                <h3 class="section-title">Teacher Feedback</h3>
+    <h3 class="section-title">Teacher Feedback</h3>
 
-                <article class="feedback-card">
-                    <h4>Mathematics Teacher</h4>
-                    <p>Good progress. Continue practising problem-solving.</p>
-                </article>
+    <div id="parent-feedback-list">
+        <p>No teacher feedback available yet.</p>
+    </div>
 
-                <article class="feedback-card">
-                    <h4>English Teacher</h4>
-                    <p>Good participation in classroom activities.</p>
-                </article>
-
-            </section>
+</section>
 
 
-            <!-- SCHOOL ANNOUNCEMENTS -->
-            <section class="dashboard-section announcements-section" id="parent-announcements">
+           <!-- SCHOOL ANNOUNCEMENTS -->
+<section class="dashboard-section announcements-section" id="parent-announcements">
 
-                <h3 class="section-title">School Announcements</h3>
+    <h3 class="section-title">School Announcements</h3>
 
-                <article class="announcement-card">
+    <div id="parent-announcement-list">
 
-                    <h4>Parent Meeting</h4>
+        <p>No announcements available yet.</p>
 
-                    <img src="images/image4.jpg"
-                         alt="School parent meeting"
-                         class="announcement-image"
-                         width="200">
+    </div>
 
-                    <p>The school will organize a parent meeting next week.</p>
-
-                </article>
-
-                <article class="announcement-card">
-
-                    <h4>Examination Notice</h4>
-
-                    <p>The examination schedule will be announced soon.</p>
-
-                </article>
-
-            </section>
-
+</section>
 
             <!-- COMMUNICATION -->
             <section class="dashboard-section communication-section" id="parent-communication">
@@ -340,77 +267,58 @@
             <p class="dashboard-welcome">Welcome, Teacher!</p>
 
 
-            <!-- TEACHER PROFILE -->
-            <section class="dashboard-section teacher-profile-section" id="teacher-profile">
+           <!-- TEACHER PROFILE -->
+<section class="dashboard-section teacher-profile-section" id="teacher-profile">
 
-                <h3 class="section-title">My Profile</h3>
+    <h3 class="section-title">My Profile</h3>
 
-                <p>Name: Abebe Kebede</p>
-                <p>Teacher ID: T102</p>
-                <p>Subject: Mathematics</p>
+    <p id="teacher-name">Name: </p>
+    <p id="teacher-id-display">Teacher ID: </p>
+    <p id="teacher-subject">Subject: </p>
+    <p id="teacher-class-display">Assigned Class: </p>
 
-            </section>
+</section>
+
+          <!-- ASSIGNED CLASSES -->
+<section class="dashboard-section assigned-classes-section" id="assigned-classes">
+
+    <h3 class="section-title">My Assigned Classes</h3>
+
+    <ul class="dashboard-list" id="assigned-classes-list">
+        <!-- Assigned class will appear here -->
+    </ul>
+
+</section>
 
 
-            <!-- ASSIGNED CLASSES -->
-            <section class="dashboard-section assigned-classes-section" id="assigned-classes">
+<!-- STUDENT DIRECTORY -->
+<section class="dashboard-section student-directory-section" id="student-directory">
 
-                <h3 class="section-title">My Assigned Classes</h3>
+    <h3 class="section-title">Student Directory</h3>
 
-                <ul class="dashboard-list">
-                    <li>Grade 10A</li>
-                    <li>Grade 10B</li>
-                </ul>
+    <table class="data-table student-directory-table">
 
-            </section>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Class</th>
+            </tr>
+        </thead>
 
+        <tbody id="student-directory-body">
+            <!-- Registered students will appear here -->
+        </tbody>
 
-            <!-- STUDENT DIRECTORY -->
-            <section class="dashboard-section student-directory-section" id="student-directory">
+    </table>
 
-                <h3 class="section-title">Student Directory</h3>
-
-                <table class="data-table student-directory-table">
-
-                    <thead>
-                        <tr>
-                            <th>Student ID</th>
-                            <th>Student Name</th>
-                            <th>Class</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>ST1025</td>
-                            <td>Sarah Bekele</td>
-                            <td>10A</td>
-                        </tr>
-
-                        <tr>
-                            <td>ST1026</td>
-                            <td>Daniel Alemu</td>
-                            <td>10A</td>
-                        </tr>
-
-                        <tr>
-                            <td>ST1027</td>
-                            <td>Hana Tesfaye</td>
-                            <td>10B</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </section>
+</section>
 
 
             <!-- BULK ATTENDANCE -->
             <section class="dashboard-section attendance-management-section" id="attendance-management">
 
-                <h3 class="section-title">Bulk Attendance Management</h3>
+               <h3 class="section-title">Student Attendance Management</h3>
 
                 <form action="#" method="post" class="dashboard-form" id="attendance-form">
 
@@ -437,57 +345,38 @@
                            name="date"
                            class="form-input">
 
-                    <table class="data-table attendance-entry-table">
+                   
+<div class="attendance-student-entry">
 
-                        <thead>
-                            <tr>
-                                <th>Student ID</th>
-                                <th>Student Name</th>
-                                <th>Attendance Status</th>
-                            </tr>
-                        </thead>
+    <label for="attendance-student-id">Student ID:</label>
+    <input
+        type="text"
+        id="attendance-student-id"
+        class="form-input"
+        placeholder="Enter student ID"
+        required
+    >
 
-                        <tbody>
+    <label for="attendance-student-name">Student Name:</label>
+    <input
+        type="text"
+        id="attendance-student-name"
+        class="form-input"
+        placeholder="Enter student name"
+        required
+    >
 
-                            <tr>
-                                <td>ST1025</td>
-                                <td>Sarah Bekele</td>
-                                <td>
-                                    <select name="sarah_status" class="form-select">
-                                        <option>Present</option>
-                                        <option>Absent</option>
-                                        <option>Late</option>
-                                    </select>
-                                </td>
-                            </tr>
+    <label for="attendance-status">Attendance Status:</label>
+    <select id="attendance-status" class="form-select" required>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+        <option value="Late">Late</option>
+    </select>
 
-                            <tr>
-                                <td>ST1026</td>
-                                <td>Daniel Alemu</td>
-                                <td>
-                                    <select name="daniel_status" class="form-select">
-                                        <option>Present</option>
-                                        <option>Absent</option>
-                                        <option>Late</option>
-                                    </select>
-                                </td>
-                            </tr>
+</div>
 
-                            <tr>
-                                <td>ST1027</td>
-                                <td>Hana Tesfaye</td>
-                                <td>
-                                    <select name="hana_status" class="form-select">
-                                        <option>Present</option>
-                                        <option>Absent</option>
-                                        <option>Late</option>
-                                    </select>
-                                </td>
-                            </tr>
 
-                        </tbody>
-
-                    </table>
+                    <p id="attendance-message"></p>
 
                     <button type="submit" class="btn btn-primary">Save Attendance</button>
 
@@ -505,13 +394,12 @@
 
                     <label for="assessment-class">Class:</label>
 
-                    <select id="assessment-class" class="form-select">
-                        <option>Grade 10A</option>
-                        <option>Grade 10B</option>
+                  <select id="assessment-class" class="form-select" required>
+                     <option value="">Loading assigned class...</option>
                     </select>
 
                     <label for="assessment-student">Student ID:</label>
-                    <input type="text" id="assessment-student" class="form-input">
+                    <input type="text" id="assessment-student" class="form-input" required>
 
                     <label for="assessment-subject">Subject:</label>
 
@@ -534,15 +422,39 @@
                     <input type="number"
                            id="assessment-mark"
                            class="form-input"
-                           min="0">
+                           min="0"
+                           max="100"
+                           required>
+                    <!-- AUTOMATIC LETTER GRADE -->
+                    <div class="grade-display">
+
+                    <label>Calculated Grade:</label>
+
+                    <p id="calculated-grade">Enter a mark to see the grade.</p>
+
+                        </div>
 
                     <button type="submit" class="btn btn-primary">Submit Result</button>
+                    
+                    <p id="assessment-message"></p>
 
                 </form>
 
+
             </section>
 
+            <!-- SCHOOL ANNOUNCEMENTS -->
+        <section class="dashboard-section announcements-section" id="teacher-announcements">
 
+             <h3 class="section-title">School Announcements</h3>
+
+                <div id="teacher-announcement-list">
+
+                      <p>No announcements available yet.</p>
+
+                </div>
+
+        </section>
             <!-- STUDENT FEEDBACK -->
             <section class="dashboard-section student-feedback-section" id="student-feedback">
 
@@ -552,12 +464,22 @@
 
                     <label for="feedback-student">Student ID:</label>
                     <input type="text" id="feedback-student" class="form-input">
+                <label for="feedback-subject">Subject:</label>
+
+            <select id="feedback-subject" class="form-select">
+                     <option>Mathematics</option>
+                     <option>English</option>
+                     <option>Biology</option>
+                     <option>Physics</option>
+            </select>
 
                     <label for="feedback-message">Feedback:</label>
 
                     <textarea id="feedback-message"
                               class="form-input"
                               rows="4"></textarea>
+
+                    <p id="feedback-status"></p>
 
                     <button type="submit" class="btn btn-primary">Submit Feedback</button>
 
@@ -607,46 +529,33 @@
             </section>
 
 
-            <!-- RESULTS -->
-            <section class="dashboard-section student-results-section" id="student-results">
+        <!-- RESULTS -->
+<section class="dashboard-section student-results-section" id="student-results">
 
-                <h3 class="section-title">My Academic Results</h3>
+    <h3 class="section-title">My Academic Results</h3>
 
-                <table class="data-table student-results-table">
+    <table class="data-table student-results-table">
 
-                    <thead>
-                        <tr>
-                            <th>Subject</th>
-                            <th>Test</th>
-                            <th>Assignment</th>
-                            <th>Final Exam</th>
-                            <th>Overall Result</th>
-                        </tr>
-                    </thead>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Assessment Type</th>
+                <th>Mark</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
 
-                    <tbody>
+        <tbody id="student-results-body">
 
-                        <tr>
-                            <td>Mathematics</td>
-                            <td>18/20</td>
-                            <td>9/10</td>
-                            <td>75/100</td>
-                            <td>85%</td>
-                        </tr>
+            <tr>
+                <td colspan="4">No academic results available yet.</td>
+            </tr>
 
-                        <tr>
-                            <td>English</td>
-                            <td>16/20</td>
-                            <td>8/10</td>
-                            <td>82/100</td>
-                            <td>84%</td>
-                        </tr>
+        </tbody>
 
-                    </tbody>
+    </table>
 
-                </table>
-
-            </section>
+</section>
 
 
             <!-- ATTENDANCE -->
@@ -664,35 +573,25 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>December 20, 2026</td>
-                            <td>Mathematics</td>
-                            <td>Present</td>
-                        </tr>
-
-                        <tr>
-                            <td>December 21, 2026</td>
-                            <td>English</td>
-                            <td>Absent</td>
-                        </tr>
-
-                    </tbody>
+                  <tbody id="student-attendance-body">
+    <!-- Attendance records will appear here -->
+</tbody>
 
                 </table>
 
             </section>
 
 
-            <!-- FEEDBACK -->
-            <section class="dashboard-section student-feedback-section" id="student-feedback-view">
+          <!-- TEACHER FEEDBACK -->
+<section class="dashboard-section student-feedback-section" id="student-feedback">
 
-                <h3 class="section-title">Teacher Feedback</h3>
+    <h3 class="section-title">Teacher Feedback</h3>
 
-                <p>Read comments and recommendations from your teachers.</p>
+    <div id="student-feedback-list">
+        <p>No teacher feedback available yet.</p>
+    </div>
 
-            </section>
+</section>
 
 
             <!-- TIMETABLE -->
@@ -755,25 +654,35 @@
             </section>
 
 
-            <!-- ANNOUNCEMENTS -->
+          <!-- SCHOOL ANNOUNCEMENTS -->
             <section class="dashboard-section announcements-section" id="student-announcements">
 
                 <h3 class="section-title">School Announcements</h3>
 
-                <article class="announcement-card">
+                    <div id="student-announcement-list">
 
-                    <h4>Science Competition</h4>
+                         <p>No announcements available yet.</p>
 
-                    <img src="images/image6.jpg"
-                         alt="School science competition"
-                         class="announcement-image"
-                         width="200">
-
-                    <p>Students are invited to participate in the school science competition.</p>
-
-                </article>
+                    </div>
 
             </section>
+
+           
+        </section>
+
+      <!-- MY PROFILE -->
+<section class="dashboard-section profile-section" id="my-profile">
+    <h3 class="section-title">My Profile</h3>
+
+    <div class="profile-details">
+        <p id="profile-name">Full Name: </p>
+        <p id="profile-email">Email: </p>
+        <p id="profile-phone">Phone: </p>
+        <p id="profile-role">Account Type: </p>
+
+        <div id="role-specific-profile"></div>
+    </div>
+</section>
 
 
             <!-- NOTIFICATIONS -->
@@ -781,16 +690,11 @@
 
                 <h3 class="section-title">My Notifications</h3>
 
-                <ul class="dashboard-list notification-list">
-                    <li>New Mathematics assessment result published.</li>
-                    <li>Your teacher has added new feedback.</li>
-                    <li>New school announcement available.</li>
+               <ul class="dashboard-list notification-list" id="notification-list">
+                 <!-- Notifications will appear here -->
                 </ul>
 
             </section>
-
-        </section>
-
 
 
         <!-- ================================= -->
@@ -957,21 +861,18 @@
 
                     <input type="text"
                            id="announcement-title"
-                           class="form-input">
+                           class="form-input"
+                           required>
 
                     <label for="announcement-content">Announcement:</label>
 
                     <textarea id="announcement-content"
                               class="form-input"
-                              rows="4"></textarea>
+                              rows="4"
+                              required></textarea>
 
-                    <label for="announcement-image">Announcement Image:</label>
-
-                    <input type="file"
-                           id="announcement-image"
-                           class="form-input"
-                           accept="image/*">
-
+                
+                    <p id="announcement-status"></p>
                     <button type="submit" class="btn btn-primary">Publish Announcement</button>
 
                 </form>
@@ -1053,6 +954,9 @@
     </p>
 
 </footer>
+
+ <!-- JavaScript -->
+    <script src="js/script.js"></script>
 
 </body>
 

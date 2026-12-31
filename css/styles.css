@@ -1290,6 +1290,11 @@ textarea {
    17. DASHBOARD GENERAL STYLING
 ================================= */
 
+/* Hide all role dashboards by default */
+.role-dashboard {
+    display: none;
+}
+
 /* Dashboard Main Area */
 .dashboard-main {
     padding-top: 30px;
@@ -2187,10 +2192,7 @@ textarea {
    36. TEACHER DIRECTORY AND TEACHER CARDS
 ================================= */
 
-/* Teacher Directory */
-.teacher-directory-section {
-    border-top: 4px solid var(--primary-color);
-}
+
 
 /* Teacher List */
 .teacher-list {
@@ -2424,6 +2426,37 @@ textarea {
     gap: 25px;
 }
 
+/* COMMUNICATION GUIDELINES */
+
+.communication-guidelines {
+    background-color: #ecfdf5;
+    border-left: 4px solid #059669;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 8px;
+}
+
+.communication-guidelines h2 {
+    color: #065f46;
+    margin-bottom: 15px;
+}
+
+.communication-guidelines p {
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.communication-guidelines ul {
+    padding-left: 25px;
+}
+
+.communication-guidelines li {
+    color: #374151;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
 /* =================================
    42. COMMUNICATION PAGE RESPONSIVE DESIGN
 ================================= */
@@ -2501,4 +2534,33 @@ textarea {
         padding: 15px;
     }
 
+}
+
+/* Hide role-specific registration sections */
+.role-information {
+    display: none;
+}
+
+
+/* DASHBOARD USER ACTION LINKS */
+
+.header-user-actions {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.header-user-actions .user-actions {
+    color: var(--white-color);
+    margin: 0;
+}
+
+.header-user-actions .header-action-link {
+    color: var(--white-color);
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+.header-user-actions .header-action-link:hover {
+    color: var(--accent-color);
 }
