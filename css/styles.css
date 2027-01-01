@@ -2564,3 +2564,79 @@ textarea {
 .header-user-actions .header-action-link:hover {
     color: var(--accent-color);
 }
+
+
+/* ETHIOPIAN NATIONAL ANTHEM */
+
+.anthem-divider {
+    border: none;
+    height: 2px;
+    background-color: var(--accent-color);
+    width: 85%;
+    margin: 40px auto 0;
+}
+
+.anthem-section {
+    background-color: var(--surface-muted);
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.anthem-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.anthem-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.anthem-content > p {
+    color: var(--light-text-color);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.anthem-player {
+    background-color: var(--white-color);
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 550px;
+    margin: auto;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 3px 12px rgba(45, 51, 47, 0.08);
+}
+
+.anthem-player h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.anthem-subtitle {
+    color: var(--light-text-color);
+    margin-bottom: 15px;
+}
+
+.anthem-player audio {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.anthem-lyrics {
+    margin-top: 25px;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.anthem-lyrics h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.anthem-lyrics p {
+    color: var(--text-color);
+    line-height: 2;
+    font-size: 16px;
+}

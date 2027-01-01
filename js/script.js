@@ -166,6 +166,23 @@ localStorage.setItem(
     JSON.stringify(registeredUsers)
 );
 
+// NOTIFY ADMIN ABOUT NEW REGISTRATION
+
+const adminNotifications = JSON.parse(
+    localStorage.getItem("notifications") || "[]"
+);
+
+adminNotifications.push({
+    role: "admin",
+    message: "New " + userRecord.role + " registration: " + userRecord.fullName,
+    date: new Date().toLocaleString()
+});
+
+localStorage.setItem(
+    "notifications",
+    JSON.stringify(adminNotifications)
+);
+
 registrationMessage.textContent = "Registration information saved successfully!";
 registrationMessage.style.color = "var(--success-color)";
 
@@ -295,27 +312,50 @@ if (loginForm) {
         const enteredPasswordHash = await hashPassword(password);
 
         // Find the matching account
-        const loggedInUser = registeredUsers.find(function(user) {
+       // Demo administrator account
+const adminEmail = "admin@gmail.com";
+const adminPassword = "admin";
 
-           if (
-    user.email !== email ||
-    user.role !== role ||
-    user.passwordHash !== enteredPasswordHash
-) {
-    return false;
+// Find the matching account
+let loggedInUser;
+
+if (role === "admin") {
+
+    if (
+        email === adminEmail &&
+        enteredPasswordHash === await hashPassword(adminPassword)
+    ) {
+        loggedInUser = {
+            fullName: "School Administrator",
+            email: adminEmail,
+            role: "admin",
+            passwordHash: enteredPasswordHash
+        };
+    }
+
+} else {
+
+    loggedInUser = registeredUsers.find(function(user) {
+
+        if (
+            user.email !== email ||
+            user.role !== role ||
+            user.passwordHash !== enteredPasswordHash
+        ) {
+            return false;
+        }
+
+        if (role === "student" || role === "parent") {
+            return user.studentID === enteredID;
+        }
+
+        if (role === "teacher") {
+            return user.teacherID === enteredID;
+        }
+
+        return false;
+    });
 }
-
-            if (role === "student" || role === "parent") {
-                return user.studentID === enteredID;
-            }
-
-            if (role === "teacher") {
-                return user.teacherID === enteredID;
-            }
-
-            return true;
-        });
-
         // Check whether an account was found
       if (!loggedInUser) {
 
@@ -441,6 +481,13 @@ const savedRole = localStorage.getItem("userRole");
 
 if (savedRole) {
     showDashboard(savedRole);
+
+    if (savedRole === "admin") {
+        displayAdminRecords();
+        displayAdminTeacherVerification();
+        displayAdminParentVerification();
+        displayAdminParentIssues();
+    }
 }
 
 // LOGOUT FUNCTIONALITY
@@ -459,7 +506,8 @@ if (logoutLink) {
 }
 
 
- // TEACHER ATTENDANCE MANAGEMENT
+ 
+// TEACHER ATTENDANCE MANAGEMENT
 
 const attendanceForm = document.getElementById("attendance-form");
 const attendanceMessage = document.getElementById("attendance-message");
@@ -469,6 +517,17 @@ if (attendanceForm) {
     attendanceForm.addEventListener("submit", function(event) {
 
         event.preventDefault();
+
+        // Get logged-in teacher
+        const currentUser = JSON.parse(
+            localStorage.getItem("currentUser") || "null"
+        );
+
+        if (!currentUser || currentUser.role !== "teacher") {
+            attendanceMessage.textContent = "Please log in as a teacher.";
+            attendanceMessage.style.color = "var(--danger-color)";
+            return;
+        }
 
         // Collect attendance information
         const selectedClass = document.getElementById("attendance-class").value;
@@ -480,33 +539,50 @@ if (attendanceForm) {
         const status = document.getElementById("attendance-status").value;
 
         // Check required information
-        if (
-            selectedDate === "" ||
-            studentID === "" ||
-            studentName === ""
-        ) {
+        if (!selectedDate || !studentID || !studentName) {
             attendanceMessage.textContent = "Please complete all attendance fields.";
             attendanceMessage.style.color = "var(--danger-color)";
             return;
         }
 
-        // Create an attendance record
-        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        // Check that the student is registered
+        const registeredUsers = JSON.parse(
+            localStorage.getItem("registeredUsers") || "[]"
+        );
 
-const attendanceRecord = {
-    class: selectedClass,
-    subject: selectedSubject,
-    date: selectedDate,
-    studentID: studentID,
-    studentName: studentName,
-    teacherName: currentUser ? currentUser.fullName : "Unknown",
-    status: status
-};
+        const studentRecord = registeredUsers.find(function(user) {
+            return user.role === "student" &&
+                user.studentID.toLowerCase() === studentID.toLowerCase();
+        });
+
+        if (!studentRecord) {
+            attendanceMessage.textContent = "Student ID not found. Check the ID and try again.";
+            attendanceMessage.style.color = "var(--danger-color)";
+            return;
+        }
+
+        // Check that the student belongs to this teacher's class
+        if (studentRecord.studentClass !== currentUser.assignedClass) {
+            attendanceMessage.textContent = "This student does not belong to your assigned class.";
+            attendanceMessage.style.color = "var(--danger-color)";
+            return;
+        }
+
+        // Create attendance record using registered student details
+        const attendanceRecord = {
+            class: currentUser.assignedClass,
+            subject: currentUser.subject,
+            date: selectedDate,
+            studentID: studentRecord.studentID,
+            studentName: studentRecord.fullName,
+            teacherName: currentUser.fullName,
+            status: status
+        };
 
         // Get previously saved attendance records
         let attendanceRecords = JSON.parse(
-            localStorage.getItem("attendanceRecords")
-        ) || [];
+            localStorage.getItem("attendanceRecords") || "[]"
+        );
 
         // Add the new record
         attendanceRecords.push(attendanceRecord);
@@ -529,7 +605,9 @@ const attendanceRecord = {
 }
 
 
+// =========================================
 // TEACHER ASSESSMENT MANAGEMENT
+// =========================================
 
 const assessmentForm = document.getElementById("assessment-form");
 const assessmentMessage = document.getElementById("assessment-message");
@@ -537,111 +615,156 @@ const assessmentMessage = document.getElementById("assessment-message");
 if (assessmentForm) {
 
     // Get the mark input and grade display
-const assessmentMark = document.getElementById("assessment-mark");
-const calculatedGrade = document.getElementById("calculated-grade");
+    const assessmentMark = document.getElementById("assessment-mark");
+    const calculatedGrade = document.getElementById("calculated-grade");
 
-// Calculate grade whenever the mark changes
-assessmentMark.addEventListener("input", function() {
+    // Calculate grade whenever the mark changes
+    assessmentMark.addEventListener("input", function() {
 
-    const mark = Number(assessmentMark.value);
+        const mark = Number(assessmentMark.value);
 
-    if (assessmentMark.value === "") {
-        calculatedGrade.textContent = "Enter a mark to see the grade.";
+        if (assessmentMark.value === "") {
+            calculatedGrade.textContent = "Enter a mark to see the grade.";
 
-    } else if (mark < 0 || mark > 100) {
-        calculatedGrade.textContent = "Enter a mark between 0 and 100.";
+        } else if (mark < 0 || mark > 100) {
+            calculatedGrade.textContent = "Enter a mark between 0 and 100.";
 
-    } else if (mark >= 90) {
-        calculatedGrade.textContent = "A";
+        } else if (mark >= 90) {
+            calculatedGrade.textContent = "A";
 
-    } else if (mark >= 80) {
-        calculatedGrade.textContent = "B";
+        } else if (mark >= 80) {
+            calculatedGrade.textContent = "B";
 
-    } else if (mark >= 70) {
-        calculatedGrade.textContent = "C";
+        } else if (mark >= 70) {
+            calculatedGrade.textContent = "C";
 
-    } else if (mark >= 60) {
-        calculatedGrade.textContent = "D";
+        } else if (mark >= 60) {
+            calculatedGrade.textContent = "D";
 
-    } else if (mark >= 50) {
-        calculatedGrade.textContent = "E";
+        } else if (mark >= 50) {
+            calculatedGrade.textContent = "E";
 
-    } else {
-        calculatedGrade.textContent = "F";
-    }
+        } else {
+            calculatedGrade.textContent = "F";
+        }
 
-});
+    });
 
     assessmentForm.addEventListener("submit", function(event) {
 
         event.preventDefault();
 
-        // Collect the information entered by the teacher
-        const selectedClass = document.getElementById("assessment-class").value;
-        const studentID = document.getElementById("assessment-student").value;
-        const selectedSubject = document.getElementById("assessment-subject").value;
-        const assessmentType = document.getElementById("assessment-type").value;
-        const mark = Number(document.getElementById("assessment-mark").value);
+        // Get logged-in teacher
+        const currentUser = JSON.parse(
+            localStorage.getItem("currentUser") || "null"
+        );
 
-        // Check that the mark is within the allowed range
+        if (!currentUser || currentUser.role !== "teacher") {
+            assessmentMessage.textContent = "Please log in as a teacher.";
+            assessmentMessage.style.color = "var(--danger-color)";
+            return;
+        }
+
+        // Collect assessment information
+        const studentID = document.getElementById("assessment-student").value.trim();
+
+        const assessmentType = document.getElementById("assessment-type").value;
+
+        const mark = Number(assessmentMark.value);
+
+        // Validate required fields
+        if (!studentID || assessmentMark.value === "") {
+            assessmentMessage.textContent = "Please complete all assessment fields.";
+            assessmentMessage.style.color = "var(--danger-color)";
+            return;
+        }
+
+        // Check mark range
         if (mark < 0 || mark > 100) {
             assessmentMessage.textContent = "Mark must be between 0 and 100.";
             assessmentMessage.style.color = "var(--danger-color)";
             return;
         }
 
-        // Organize the assessment information
-       const assessmentRecord = {
-    class: selectedClass,
-    studentID: studentID,
-    subject: selectedSubject,
-    type: assessmentType,
-    mark: mark,
-    grade: calculatedGrade.textContent
-};
+        // Find registered student
+        const registeredUsers = JSON.parse(
+            localStorage.getItem("registeredUsers") || "[]"
+        );
 
-        console.log(assessmentRecord);
+        const studentRecord = registeredUsers.find(function(user) {
+            return user.role === "student" &&
+                user.studentID.toLowerCase() === studentID.toLowerCase();
+        });
 
-       // Get previously saved assessment results
-let assessmentRecords = JSON.parse(
-    localStorage.getItem("assessmentRecords")
-) || [];
+        if (!studentRecord) {
+            assessmentMessage.textContent = "Student ID not found. Check the ID and try again.";
+            assessmentMessage.style.color = "var(--danger-color)";
+            return;
+        }
 
-// Add the new assessment
-assessmentRecords.push(assessmentRecord);
+        // Check student's assigned class
+        if (studentRecord.studentClass !== currentUser.assignedClass) {
+            assessmentMessage.textContent = "This student does not belong to your assigned class.";
+            assessmentMessage.style.color = "var(--danger-color)";
+            return;
+        }
 
-// Save all assessment results
-localStorage.setItem(
-    "assessmentRecords",
-    JSON.stringify(assessmentRecords)
-);
+        // Get the calculated grade
+        const grade = calculatedGrade.textContent;
 
-// CREATE NOTIFICATION FOR THE STUDENT AND PARENT
-let notifications = JSON.parse(
-    localStorage.getItem("notifications")
-) || [];
+        // Create assessment record using registered details
+        const assessmentRecord = {
+            class: currentUser.assignedClass,
+            studentID: studentRecord.studentID,
+            studentName: studentRecord.fullName,
+            subject: currentUser.subject,
+            type: assessmentType,
+            mark: mark,
+            grade: grade,
+            teacherName: currentUser.fullName
+        };
 
-const notification = {
-    studentID: studentID,
-    message: "A new " + assessmentType +
-             " result for " + selectedSubject +
-             " has been published.",
-    date: new Date().toLocaleDateString()
-};
+        // Get previously saved assessment results
+        let assessmentRecords = JSON.parse(
+            localStorage.getItem("assessmentRecords") || "[]"
+        );
 
-notifications.push(notification);
+        // Add the new assessment
+        assessmentRecords.push(assessmentRecord);
 
-localStorage.setItem(
-    "notifications",
-    JSON.stringify(notifications)
-);
+        // Save all assessment results
+        localStorage.setItem(
+            "assessmentRecords",
+            JSON.stringify(assessmentRecords)
+        );
 
-assessmentMessage.textContent = "Assessment result saved successfully!";
-assessmentMessage.style.color = "var(--success-color)";
+        // CREATE NOTIFICATION FOR THE STUDENT AND PARENT
+        let notifications = JSON.parse(
+            localStorage.getItem("notifications") || "[]"
+        );
+
+        const notification = {
+            studentID: studentRecord.studentID,
+            message: "A new " + assessmentType +
+                     " result for " + currentUser.subject +
+                     " has been published.",
+            date: new Date().toLocaleDateString()
+        };
+
+        notifications.push(notification);
+
+        localStorage.setItem(
+            "notifications",
+            JSON.stringify(notifications)
+        );
+
+        assessmentMessage.textContent = "Assessment result saved successfully!";
+        assessmentMessage.style.color = "var(--success-color)";
 
     });
 
 }
+
 
 // TEACHER FEEDBACK MANAGEMENT
 
@@ -800,6 +923,8 @@ function displayAnnouncements() {
             const date = document.createElement("small");
             date.textContent = "Published: " + announcement.date;
 
+            
+
             card.appendChild(heading);
             card.appendChild(paragraph);
             card.appendChild(date);
@@ -899,6 +1024,8 @@ function displayAcademicResults() {
 }
 
 displayAcademicResults();
+displayTeacherMessages();
+displayTeacherMeetingRequests();
 
 // DISPLAY PARENT ATTENDANCE
 function displayParentAttendance() {
@@ -1050,14 +1177,7 @@ function displayFeedback() {
         document.getElementById("student-feedback-list")
     ];
 
-   if (
-    !currentUser ||
-    !document.getElementById("profile-name") ||
-    !document.getElementById("profile-email") ||
-    !document.getElementById("profile-phone") ||
-    !document.getElementById("profile-role") ||
-    !document.getElementById("role-specific-profile")
-) {
+   if (!currentUser || !currentUser.studentID) {
     return;
 }
 
@@ -1134,7 +1254,55 @@ function displayTeacherProfile() {
         "Assigned Class: " + currentUser.assignedClass;
 }
 
+
+// =========================================
+// DISPLAY TEACHER'S ASSIGNED CLASS AND SUBJECT
+// =========================================
+
+function displayTeacherWorkDetails() {
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    if (!currentUser || currentUser.role !== "teacher") return;
+
+    // Attendance details
+    const attendanceClass = document.getElementById("attendance-class");
+    const attendanceSubject = document.getElementById("attendance-subject");
+
+    const attendanceClassDisplay = document.getElementById("attendance-class-display");
+    const attendanceSubjectDisplay = document.getElementById("attendance-subject-display");
+
+    if (attendanceClass && attendanceSubject) {
+
+        attendanceClass.value = currentUser.assignedClass;
+        attendanceSubject.value = currentUser.subject;
+
+        attendanceClassDisplay.textContent = currentUser.assignedClass;
+        attendanceSubjectDisplay.textContent = currentUser.subject;
+    }
+
+    // Assessment details
+    const assessmentClass = document.getElementById("assessment-class");
+    const assessmentSubject = document.getElementById("assessment-subject");
+
+    const assessmentClassDisplay = document.getElementById("assessment-class-display");
+    const assessmentSubjectDisplay = document.getElementById("assessment-subject-display");
+
+    if (assessmentClass && assessmentSubject) {
+
+        assessmentClass.value = currentUser.assignedClass;
+        assessmentSubject.value = currentUser.subject;
+
+        assessmentClassDisplay.textContent = currentUser.assignedClass;
+        assessmentSubjectDisplay.textContent = currentUser.subject;
+    }
+}
+
+
 displayTeacherProfile();
+displayTeacherWorkDetails();
 
 
 // DISPLAY LOGGED-IN USER PROFILE
@@ -1193,19 +1361,43 @@ function displayUserProfile() {
 displayUserProfile();
 
 
+
 // DISPLAY USER NOTIFICATIONS
 function displayNotifications() {
 
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-    const notifications = JSON.parse(localStorage.getItem("notifications")) || [];
-    const notificationList = document.getElementById("notification-list");
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
 
-    if (!currentUser || !notificationList) return;
+    const notifications = JSON.parse(
+        localStorage.getItem("notifications") || "[]"
+    );
 
-    notificationList.textContent = "";
+    if (!currentUser) return;
+
+    let notificationList;
+
+    // Find the correct notification list
+    if (currentUser.role === "parent") {
+        notificationList = document.getElementById("parent-notification-list");
+    } 
+    else if (currentUser.role === "student") {
+        notificationList = document.getElementById("student-notification-list");
+    } 
+    else if (currentUser.role === "teacher") {
+        notificationList = document.getElementById("teacher-notification-list");
+    } 
+    else if (currentUser.role === "admin") {
+        notificationList = document.getElementById("admin-notification-list");
+    }
+
+    if (!notificationList) return;
+
+    notificationList.innerHTML = "";
 
     let userNotifications = [];
 
+    // Student and parent notifications
     if (currentUser.role === "student" || currentUser.role === "parent") {
 
         userNotifications = notifications.filter(function(notification) {
@@ -1214,10 +1406,30 @@ function displayNotifications() {
 
     }
 
+    // Teacher notifications
+    else if (currentUser.role === "teacher") {
+
+        userNotifications = notifications.filter(function(notification) {
+            return notification.teacherID === currentUser.teacherID;
+        });
+
+    }
+
+    // Admin notifications
+    else if (currentUser.role === "admin") {
+
+        userNotifications = notifications.filter(function(notification) {
+            return notification.role === "admin";
+        });
+
+    }
+
     if (userNotifications.length === 0) {
+
         const item = document.createElement("li");
         item.textContent = "You have no new notifications.";
         notificationList.appendChild(item);
+
         return;
     }
 
@@ -1225,7 +1437,8 @@ function displayNotifications() {
 
         const item = document.createElement("li");
 
-        item.textContent = notification.message + " (" + notification.date + ")";
+        item.textContent =
+            notification.message + " (" + notification.date + ")";
 
         notificationList.appendChild(item);
 
@@ -1233,6 +1446,44 @@ function displayNotifications() {
 }
 
 displayNotifications();
+
+// NOTIFICATIONS NAVIGATION
+const notificationsLink = document.getElementById("notifications-link");
+
+if (notificationsLink) {
+    notificationsLink.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const currentUser = JSON.parse(
+            localStorage.getItem("currentUser") || "null"
+        );
+
+        if (!currentUser) return;
+
+        let sectionID = "";
+
+        if (currentUser.role === "parent") {
+            sectionID = "parent-notification-list";
+        }
+        else if (currentUser.role === "student") {
+            sectionID = "student-notification-list";
+        }
+        else if (currentUser.role === "teacher") {
+            sectionID = "teacher-notification-list";
+        }
+        else if (currentUser.role === "admin") {
+            sectionID = "admin-notification-list";
+        }
+
+        const notificationSection = document.getElementById(sectionID);
+
+        if (notificationSection) {
+            notificationSection.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    });
+}
 
 // DISPLAY TEACHER'S ASSIGNED CLASS AND STUDENT DIRECTORY
 
@@ -1398,14 +1649,26 @@ displayChildProfile();
 // 1. DISPLAY MESSAGES
 // =========================================
 
+
 function displayMessages() {
 
     const history = document.getElementById("message-history");
 
     if (!history) return;
 
-    const messages =
-        JSON.parse(localStorage.getItem("schoolMessages")) || [];
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    const allMessages = JSON.parse(
+        localStorage.getItem("schoolMessages") || "[]"
+    );
+
+    const messages = currentUser
+        ? allMessages.filter(message =>
+            message.senderEmail === currentUser.email
+          )
+        : [];
 
     history.innerHTML = "";
 
@@ -1432,10 +1695,21 @@ function displayMessages() {
         student.textContent = "Student: " + message.studentName;
 
         const content = document.createElement("p");
-        content.textContent = message.content;
+        content.textContent = "Message: " + message.content;
 
         const date = document.createElement("p");
         date.textContent = "Date: " + message.date;
+
+        const reply = document.createElement("p");
+        reply.textContent = message.reply
+            ? "Teacher's Reply: " + message.reply
+            : "No teacher reply yet.";
+
+        const replyDate = document.createElement("p");
+
+        if (message.replyDate) {
+            replyDate.textContent = "Reply Date: " + message.replyDate;
+        }
 
         card.append(
             heading,
@@ -1443,13 +1717,186 @@ function displayMessages() {
             recipient,
             student,
             content,
-            date
+            date,
+            reply,
+            replyDate
         );
 
         history.appendChild(card);
     });
 }
 
+// =========================================
+// DISPLAY TEACHER MESSAGE INBOX
+// =========================================
+
+function displayTeacherMessages() {
+
+    const inbox = document.getElementById("teacher-message-inbox");
+
+    if (!inbox) return;
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    if (!currentUser || currentUser.role !== "teacher") return;
+
+    const messages = JSON.parse(
+        localStorage.getItem("schoolMessages") || "[]"
+    );
+
+    const teacherMessages = messages.filter(function(message) {
+        return message.recipient === currentUser.teacherID;
+    });
+
+    inbox.innerHTML = "";
+
+    if (teacherMessages.length === 0) {
+        inbox.textContent = "No messages received yet.";
+        return;
+    }
+
+    teacherMessages.forEach(function(message) {
+
+        const card = document.createElement("article");
+        card.className = "message-card";
+
+        card.innerHTML = `
+    <h4>${message.subject}</h4>
+    <p>From: ${message.sender}</p>
+    <p>Student: ${message.studentName}</p>
+    <p>Message: ${message.content}</p>
+    <p>Date: ${message.date}</p>
+
+    <label>Reply:</label>
+    <textarea class="teacher-reply"
+        placeholder="Write your reply...">${message.reply || ""}</textarea>
+
+    <button type="button" class="send-reply"
+        data-index="${messages.indexOf(message)}">
+        Send Reply
+    </button>
+
+    <p class="reply-status"></p>
+`;
+
+        inbox.appendChild(card);
+
+        const replyButton = card.querySelector(".send-reply");
+
+replyButton.addEventListener("click", function() {
+
+    const replyText = card.querySelector(".teacher-reply").value.trim();
+
+    if (!replyText) {
+        alert("Please write a reply first.");
+        return;
+    }
+
+    const messageIndex = Number(this.dataset.index);
+
+    messages[messageIndex].reply = replyText;
+    messages[messageIndex].replyDate = new Date().toLocaleString();
+
+    localStorage.setItem(
+        "schoolMessages",
+        JSON.stringify(messages)
+    );
+
+    alert("Reply sent successfully!");
+
+    displayTeacherMessages();
+});
+    });
+}
+
+// =========================================
+// DISPLAY TEACHER MEETING REQUESTS
+// =========================================
+
+function displayTeacherMeetingRequests() {
+
+    const container = document.getElementById("teacher-meeting-requests");
+
+    if (!container) return;
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    if (!currentUser || currentUser.role !== "teacher") return;
+
+    const meetings = JSON.parse(
+        localStorage.getItem("schoolMeetings") || "[]"
+    );
+
+    const teacherMeetings = meetings.filter(function(meeting) {
+        return meeting.teacherID === currentUser.teacherID;
+    });
+
+    container.innerHTML = "";
+
+    if (teacherMeetings.length === 0) {
+        container.textContent = "No meeting requests yet.";
+        return;
+    }
+
+    teacherMeetings.forEach(function(meeting) {
+
+        const card = document.createElement("article");
+        card.className = "meeting-card";
+
+        const details = document.createElement("p");
+        details.textContent =
+            "Student: " + meeting.student +
+            " | Date: " + meeting.date +
+            " | Time: " + meeting.time +
+            " | Reason: " + meeting.reason;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + meeting.status;
+
+        card.append(details, status);
+
+        if (meeting.status === "Pending") {
+
+            const approve = document.createElement("button");
+            approve.textContent = "Approve";
+
+            approve.addEventListener("click", function() {
+                meeting.status = "Approved";
+                meeting.response = "Your meeting request has been approved.";
+
+                localStorage.setItem(
+                    "schoolMeetings",
+                    JSON.stringify(meetings)
+                );
+
+                displayTeacherMeetingRequests();
+            });
+
+            const reject = document.createElement("button");
+            reject.textContent = "Reject";
+
+            reject.addEventListener("click", function() {
+                meeting.status = "Rejected";
+                meeting.response = "Your meeting request has been rejected.";
+
+                localStorage.setItem(
+                    "schoolMeetings",
+                    JSON.stringify(meetings)
+                );
+
+                displayTeacherMeetingRequests();
+            });
+
+            card.append(approve, reject);
+        }
+
+        container.appendChild(card);
+    });
+}
 
 // =========================================
 // 2. SEND MESSAGE
@@ -1485,17 +1932,27 @@ if (messageForm) {
             return;
         }
 
-        const messages =
-            JSON.parse(localStorage.getItem("schoolMessages")) || [];
+        const currentUser = JSON.parse(
+            localStorage.getItem("currentUser") || "null"
+        );
+
+        const messages = JSON.parse(
+            localStorage.getItem("schoolMessages") || "[]"
+        );
 
         messages.push({
 
             sender: senderRole,
+            senderEmail: currentUser ? currentUser.email : "",
+            senderID: currentUser
+                ? (currentUser.studentID || currentUser.teacherID || "")
+                : "",
             studentName: studentName,
             recipient: recipient,
             subject: subject,
             content: content,
-            date: new Date().toLocaleString()
+            date: new Date().toLocaleString(),
+            reply: ""
 
         });
 
@@ -1511,9 +1968,9 @@ if (messageForm) {
         displayCommunicationNotifications();
 
         alert("Message saved successfully!");
+
     });
 }
-
 
 // =========================================
 // 3. DISPLAY MEETING REQUESTS
@@ -1570,6 +2027,7 @@ function displayMeetingRequests() {
 }
 
 
+
 // =========================================
 // 4. SUBMIT MEETING REQUEST
 // =========================================
@@ -1601,18 +2059,28 @@ if (meetingForm) {
             document.getElementById("meeting-details").value.trim();
 
         if (!student || !teacher || !reason || !date || !time) {
-
             alert("Please complete all required fields.");
             return;
         }
 
-        const meetings =
-            JSON.parse(localStorage.getItem("schoolMeetings")) || [];
+        const registeredUsers = JSON.parse(
+            localStorage.getItem("registeredUsers") || "[]"
+        );
+
+        const selectedTeacher = registeredUsers.find(function(user) {
+            return user.role === "teacher" &&
+                user.teacherID === teacher;
+        });
+
+        const meetings = JSON.parse(
+            localStorage.getItem("schoolMeetings") || "[]"
+        );
 
         meetings.push({
 
             student: student,
-            teacher: teacher,
+            teacher: selectedTeacher ? selectedTeacher.fullName : teacher,
+            teacherID: teacher,
             reason: reason,
             date: date,
             time: time,
@@ -1627,6 +2095,26 @@ if (meetingForm) {
             JSON.stringify(meetings)
         );
 
+        // SEND NOTIFICATION TO TEACHER
+        if (selectedTeacher) {
+
+            const notifications = JSON.parse(
+                localStorage.getItem("notifications") || "[]"
+            );
+
+            notifications.push({
+                role: "teacher",
+                teacherID: selectedTeacher.teacherID,
+                message: "New meeting request from " + student,
+                date: new Date().toLocaleString()
+            });
+
+            localStorage.setItem(
+                "notifications",
+                JSON.stringify(notifications)
+            );
+        }
+
         meetingForm.reset();
 
         displayMeetingRequests();
@@ -1634,8 +2122,10 @@ if (meetingForm) {
         displayCommunicationNotifications();
 
         alert("Meeting request submitted successfully!");
+
     });
 }
+
 
 
 // =========================================
@@ -1694,3 +2184,416 @@ displayMessages();
 displayMeetingRequests();
 displayCommunicationNotifications();
 
+// REPORT AN ISSUE
+const issueReportForm = document.getElementById("issue-report-form");
+
+if (issueReportForm) {
+    issueReportForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const issueType = document.getElementById("issue-type").value;
+        const issueDescription = document.getElementById("issue-description").value.trim();
+        const message = document.getElementById("issue-report-message");
+
+        if (!issueType || !issueDescription) {
+            message.textContent = "Please complete all fields.";
+            return;
+        }
+
+        const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+
+        const reports = JSON.parse(localStorage.getItem("issueReports") || "[]");
+
+        const newReport = {
+            issueType: issueType,
+            description: issueDescription,
+            reportedBy: currentUser ? currentUser.fullName : "Unknown User",
+            date: new Date().toLocaleString(),
+            status: "Pending"
+        };
+
+        reports.push(newReport);
+
+        localStorage.setItem("issueReports", JSON.stringify(reports));
+
+        message.textContent = "Your issue report has been submitted successfully!";
+
+        issueReportForm.reset();
+    });
+}
+
+// DISPLAY ADMIN STUDENT AND TEACHER RECORDS
+function displayAdminRecords() {
+
+    const studentTable = document.getElementById("admin-student-records");
+    const teacherTable = document.getElementById("admin-teacher-records");
+
+    if (!studentTable || !teacherTable) return;
+
+    const registeredUsers = JSON.parse(
+        localStorage.getItem("registeredUsers") || "[]"
+    );
+
+    // Display registered students
+    studentTable.innerHTML = "";
+
+    const students = registeredUsers.filter(user => user.role === "student");
+
+    if (students.length === 0) {
+        studentTable.innerHTML =
+            '<tr><td colspan="5">No students registered yet.</td></tr>';
+    } else {
+        students.forEach(user => {
+            const row = document.createElement("tr");
+
+            [
+                user.fullName,
+                user.email,
+                user.studentID,
+                user.grade,
+                user.studentClass
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value || "Not provided";
+                row.appendChild(cell);
+            });
+
+            studentTable.appendChild(row);
+        });
+    }
+
+    // Display registered teachers
+    teacherTable.innerHTML = "";
+
+    const teachers = registeredUsers.filter(user => user.role === "teacher");
+
+    if (teachers.length === 0) {
+        teacherTable.innerHTML =
+            '<tr><td colspan="5">No teachers registered yet.</td></tr>';
+    } else {
+        teachers.forEach(user => {
+            const row = document.createElement("tr");
+
+            [
+                user.fullName,
+                user.email,
+                user.teacherID,
+                user.subject,
+                user.assignedClass
+            ].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value || "Not provided";
+                row.appendChild(cell);
+            });
+
+            teacherTable.appendChild(row);
+        });
+    }
+}
+
+// DISPLAY AND MANAGE TEACHER VERIFICATION
+function displayAdminTeacherVerification() {
+
+    const teacherTable = document.getElementById("admin-teacher-verification");
+
+    if (!teacherTable) return;
+
+    const registeredUsers = JSON.parse(
+        localStorage.getItem("registeredUsers") || "[]"
+    );
+
+    const teachers = registeredUsers.filter(
+        user => user.role === "teacher"
+    );
+
+    teacherTable.innerHTML = "";
+
+    if (teachers.length === 0) {
+        teacherTable.innerHTML =
+            '<tr><td colspan="5">No teachers registered yet.</td></tr>';
+        return;
+    }
+
+    teachers.forEach((teacher, index) => {
+
+        const row = document.createElement("tr");
+
+        const details = [
+            teacher.fullName,
+            teacher.teacherID,
+            teacher.subject
+        ];
+
+        details.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "Not provided";
+            row.appendChild(cell);
+        });
+
+        // Verification status
+        const statusCell = document.createElement("td");
+
+        statusCell.textContent = teacher.verificationStatus || "Pending";
+
+        row.appendChild(statusCell);
+
+        // Approval action
+        const actionCell = document.createElement("td");
+
+        if (teacher.verificationStatus === "Approved") {
+
+            actionCell.textContent = "Approved";
+
+        } else {
+
+            const approveButton = document.createElement("button");
+
+            approveButton.type = "button";
+            approveButton.textContent = "Approve";
+            approveButton.className = "btn btn-primary";
+            approveButton.dataset.teacherIndex = index;
+
+            actionCell.appendChild(approveButton);
+        }
+
+        row.appendChild(actionCell);
+
+        teacherTable.appendChild(row);
+    });
+}
+
+
+// HANDLE TEACHER APPROVAL
+const teacherVerificationTable = document.getElementById(
+    "admin-teacher-verification"
+);
+
+if (teacherVerificationTable) {
+
+    teacherVerificationTable.addEventListener("click", function(event) {
+
+        if (!event.target.matches("button[data-teacher-index]")) return;
+
+        const teacherIndex = Number(event.target.dataset.teacherIndex);
+
+        const registeredUsers = JSON.parse(
+            localStorage.getItem("registeredUsers") || "[]"
+        );
+
+        const teachers = registeredUsers
+            .map((user, index) => ({ user, index }))
+            .filter(item => item.user.role === "teacher");
+
+        const selectedTeacher = teachers[teacherIndex];
+
+        if (!selectedTeacher) return;
+
+        registeredUsers[selectedTeacher.index].verificationStatus = "Approved";
+
+        localStorage.setItem(
+            "registeredUsers",
+            JSON.stringify(registeredUsers)
+        );
+
+        displayAdminTeacherVerification();
+        displayAdminRecords();
+    });
+}
+// DISPLAY AND MANAGE PARENT VERIFICATION
+function displayAdminParentVerification() {
+
+    const parentTable = document.getElementById("admin-parent-verification");
+
+    if (!parentTable) return;
+
+    const registeredUsers = JSON.parse(
+        localStorage.getItem("registeredUsers") || "[]"
+    );
+
+    const parents = registeredUsers.filter(
+        user => user.role === "parent"
+    );
+
+    parentTable.innerHTML = "";
+
+    if (parents.length === 0) {
+        parentTable.innerHTML =
+            '<tr><td colspan="6">No parents registered yet.</td></tr>';
+        return;
+    }
+
+    parents.forEach((parent, index) => {
+
+        const row = document.createElement("tr");
+
+        const details = [
+            parent.fullName,
+            parent.childName,
+            parent.studentID,
+            parent.relationship
+        ];
+
+        details.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "Not provided";
+            row.appendChild(cell);
+        });
+
+        // Verification status
+        const statusCell = document.createElement("td");
+
+        statusCell.textContent = parent.verificationStatus || "Pending";
+
+        row.appendChild(statusCell);
+
+        // Approval action
+        const actionCell = document.createElement("td");
+
+        if (parent.verificationStatus === "Approved") {
+
+            actionCell.textContent = "Approved";
+
+        } else {
+
+            const approveButton = document.createElement("button");
+
+            approveButton.type = "button";
+            approveButton.textContent = "Approve";
+            approveButton.className = "btn btn-primary";
+            approveButton.dataset.parentIndex = index;
+
+            actionCell.appendChild(approveButton);
+        }
+
+        row.appendChild(actionCell);
+
+        parentTable.appendChild(row);
+    });
+}
+
+
+// HANDLE PARENT APPROVAL
+const parentVerificationTable = document.getElementById(
+    "admin-parent-verification"
+);
+
+if (parentVerificationTable) {
+
+    parentVerificationTable.addEventListener("click", function(event) {
+
+        if (!event.target.matches("button[data-parent-index]")) return;
+
+        const parentIndex = Number(event.target.dataset.parentIndex);
+
+        const registeredUsers = JSON.parse(
+            localStorage.getItem("registeredUsers") || "[]"
+        );
+
+        const parents = registeredUsers
+            .map((user, index) => ({ user, index }))
+            .filter(item => item.user.role === "parent");
+
+        const selectedParent = parents[parentIndex];
+
+        if (!selectedParent) return;
+
+        registeredUsers[selectedParent.index].verificationStatus = "Approved";
+
+        localStorage.setItem(
+            "registeredUsers",
+            JSON.stringify(registeredUsers)
+        );
+
+        displayAdminParentVerification();
+    });
+}
+
+
+// DISPLAY PARENT ISSUES IN ADMIN DASHBOARD
+function displayAdminParentIssues() {
+
+    const issuesTable = document.getElementById("admin-parent-issues");
+
+    if (!issuesTable) return;
+
+    const reports = JSON.parse(
+        localStorage.getItem("issueReports") || "[]"
+    );
+
+    issuesTable.innerHTML = "";
+
+    if (reports.length === 0) {
+        issuesTable.innerHTML =
+            '<tr><td colspan="5">No parent reports submitted yet.</td></tr>';
+        return;
+    }
+
+    reports.forEach(report => {
+
+        const row = document.createElement("tr");
+
+        const issueNames = {
+            attendance: "Incorrect Attendance",
+            academic: "Incorrect Academic Result",
+            other: "Other"
+        };
+
+        const details = [
+            report.reportedBy,
+            issueNames[report.issueType] || report.issueType,
+            report.description,
+            report.date,
+            report.status
+        ];
+
+        details.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value || "Not provided";
+
+            row.appendChild(cell);
+
+        });
+
+        issuesTable.appendChild(row);
+
+    });
+}
+// LOAD REGISTERED TEACHERS INTO MESSAGE AND MEETING DROPDOWNS
+function loadMeetingTeachers() {
+
+    const registeredUsers = JSON.parse(
+        localStorage.getItem("registeredUsers") || "[]"
+    );
+
+    const teachers = registeredUsers.filter(
+        user => user.role === "teacher"
+    );
+
+    const teacherDropdowns = [
+        document.getElementById("meeting-teacher"),
+        document.getElementById("recipient")
+    ];
+
+    teacherDropdowns.forEach(function(dropdown) {
+
+        if (!dropdown) return;
+
+        dropdown.innerHTML = '<option value="">Choose a teacher</option>';
+
+        teachers.forEach(function(teacher) {
+
+            const option = document.createElement("option");
+
+            option.value = teacher.teacherID;
+
+            option.textContent =
+                teacher.fullName + " - " + teacher.subject;
+
+            dropdown.appendChild(option);
+        });
+    });
+}
+
+loadMeetingTeachers();

@@ -40,7 +40,7 @@
 
     <div class="header-user-actions">
         <p class="user-actions">
-            <a href="#notifications" class="header-action-link">Notifications</a> |
+           <a href="#" class="header-action-link" id="notifications-link">Notifications</a>
             <a href="#my-profile" class="header-action-link">My Profile</a> |
            <a href="login.html" class="header-action-link" id="logout-link">Logout</a>
         </p>
@@ -177,6 +177,48 @@
 
 </section>
 
+    
+<!-- REPORT AN ISSUE -->
+<section class="dashboard-section issue-report-section" id="report-issue">
+
+    <h3 class="section-title">Report an Issue</h3>
+
+    <p>
+        Report incorrect attendance, academic results,
+        or other concerns about your child.
+    </p>
+
+    <form action="#" method="post"
+          class="dashboard-form" id="issue-report-form">
+
+        <label for="issue-type">Issue Type:</label>
+
+        <select id="issue-type" name="issue_type" class="form-select" required>
+            <option value="">Select an issue</option>
+            <option value="attendance">Incorrect Attendance</option>
+            <option value="academic">Incorrect Academic Result</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label for="issue-description">Describe the Issue:</label>
+
+        <textarea id="issue-description"
+                  name="issue"
+                  class="form-input"
+                  rows="4"
+                  placeholder="Describe your concern..."
+                  required></textarea>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Report
+        </button>
+
+        <p id="issue-report-message"></p>
+
+    </form>
+
+</section>
+
 
            <!-- SCHOOL ANNOUNCEMENTS -->
 <section class="dashboard-section announcements-section" id="parent-announcements">
@@ -218,39 +260,20 @@
 
             </section>
 
+            <!-- NOTIFICATIONS -->
+            <section class="dashboard-section notifications-section" id="notifications">
 
-            <!-- REPORT AN ISSUE -->
-            <section class="dashboard-section issue-report-section" id="report-issue">
+                <h3 class="section-title">My Notifications</h3>
 
-                <h3 class="section-title">Report an Issue</h3>
-
-                <form action="#" method="post" class="dashboard-form" id="issue-report-form">
-
-                    <label for="issue-type">Issue Type:</label>
-
-                    <select id="issue-type" name="issue_type" class="form-select">
-
-                        <option value="">Select an issue</option>
-                        <option value="attendance">Incorrect Attendance</option>
-                        <option value="academic">Incorrect Academic Result</option>
-                        <option value="other">Other</option>
-
-                    </select>
-
-                    <label for="issue-description">
-                        Describe the Issue:
-                    </label>
-
-                    <textarea id="issue-description"
-                              name="issue"
-                              class="form-input"
-                              rows="4"></textarea>
-
-                    <button type="submit" class="btn btn-primary">Submit Report</button>
-
-                </form>
+               <ul class="dashboard-list notification-list" id="parent-notification-list">
+                 <!-- Notifications will appear here -->
+                </ul>
 
             </section>
+
+       
+         
+
 
         </section>
 
@@ -276,6 +299,28 @@
     <p id="teacher-id-display">Teacher ID: </p>
     <p id="teacher-subject">Subject: </p>
     <p id="teacher-class-display">Assigned Class: </p>
+
+</section>
+
+     <!-- TEACHER MESSAGE INBOX -->
+<section class="dashboard-section teacher-inbox-section" id="teacher-inbox">
+
+    <h3 class="section-title">Messages from Parents and Students</h3>
+
+    <div id="teacher-message-inbox">
+        <p>No messages received yet.</p>
+    </div>
+
+</section>
+
+<!-- TEACHER MEETING REQUESTS -->
+<section class="dashboard-section teacher-meetings-section" id="teacher-meetings">
+
+    <h3 class="section-title">Meeting Requests</h3>
+
+    <div id="teacher-meeting-requests">
+        <p>No meeting requests yet.</p>
+    </div>
 
 </section>
 
@@ -315,133 +360,128 @@
 </section>
 
 
-            <!-- BULK ATTENDANCE -->
-            <section class="dashboard-section attendance-management-section" id="attendance-management">
+            
+<!-- BULK ATTENDANCE -->
+<section class="dashboard-section attendance-management-section" id="attendance-management">
 
-               <h3 class="section-title">Student Attendance Management</h3>
+    <h3 class="section-title">Student Attendance Management</h3>
 
-                <form action="#" method="post" class="dashboard-form" id="attendance-form">
+    <form action="#" method="post" class="dashboard-form" id="attendance-form">
 
-                    <label for="attendance-class">Select Class:</label>
+        <!-- Automatically assigned teacher details -->
+        <p>
+            **Assigned Class:** <span id="attendance-class-display">Loading...</span>
+        </p>
 
-                    <select id="attendance-class" name="class" class="form-select">
-                        <option>Grade 10A</option>
-                        <option>Grade 10B</option>
-                    </select>
+        <input type="hidden" id="attendance-class" name="class">
 
-                    <label for="attendance-subject">Subject:</label>
+        <p>
+            **Subject:** <span id="attendance-subject-display">Loading...</span>
+        </p>
 
-                    <select id="attendance-subject" name="subject" class="form-select">
-                        <option>Mathematics</option>
-                        <option>English</option>
-                        <option>Biology</option>
-                        <option>Physics</option>
-                    </select>
+        <input type="hidden" id="attendance-subject" name="subject">
 
-                    <label for="attendance-date">Date:</label>
+        <label for="attendance-date">Date:</label>
+        <input type="date"
+               id="attendance-date"
+               name="date"
+               class="form-input"
+               required>
 
-                    <input type="date"
-                           id="attendance-date"
-                           name="date"
-                           class="form-input">
+        <div class="attendance-student-entry">
 
-                   
-<div class="attendance-student-entry">
+            <label for="attendance-student-id">Student ID:</label>
+            <input type="text"
+                   id="attendance-student-id"
+                   class="form-input"
+                   placeholder="Enter student ID"
+                   required>
 
-    <label for="attendance-student-id">Student ID:</label>
-    <input
-        type="text"
-        id="attendance-student-id"
-        class="form-input"
-        placeholder="Enter student ID"
-        required
-    >
+            <label for="attendance-student-name">Student Name:</label>
+            <input type="text"
+                   id="attendance-student-name"
+                   class="form-input"
+                   placeholder="Enter student name"
+                   required>
 
-    <label for="attendance-student-name">Student Name:</label>
-    <input
-        type="text"
-        id="attendance-student-name"
-        class="form-input"
-        placeholder="Enter student name"
-        required
-    >
+            <label for="attendance-status">Attendance Status:</label>
+            <select id="attendance-status" class="form-select" required>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Late">Late</option>
+            </select>
 
-    <label for="attendance-status">Attendance Status:</label>
-    <select id="attendance-status" class="form-select" required>
-        <option value="Present">Present</option>
-        <option value="Absent">Absent</option>
-        <option value="Late">Late</option>
-    </select>
+        </div>
 
-</div>
+        <p id="attendance-message"></p>
 
+        <button type="submit" class="btn btn-primary">Save Attendance</button>
 
-                    <p id="attendance-message"></p>
+    </form>
 
-                    <button type="submit" class="btn btn-primary">Save Attendance</button>
-
-                </form>
-
-            </section>
+</section>
 
 
-            <!-- ASSESSMENT MANAGEMENT -->
-            <section class="dashboard-section assessment-management-section" id="assessment-management">
 
-                <h3 class="section-title">Assessment Management</h3>
+            
+<!-- ASSESSMENT MANAGEMENT -->
+<section class="dashboard-section assessment-management-section" id="assessment-management">
 
-                <form action="#" method="post" class="dashboard-form" id="assessment-form">
+    <h3 class="section-title">Assessment Management</h3>
 
-                    <label for="assessment-class">Class:</label>
+    <form action="#" method="post" class="dashboard-form" id="assessment-form">
 
-                  <select id="assessment-class" class="form-select" required>
-                     <option value="">Loading assigned class...</option>
-                    </select>
+        <!-- Automatically assigned teacher details -->
+        <p>
+            **Assigned Class:** <span id="assessment-class-display">Loading...</span>
+        </p>
 
-                    <label for="assessment-student">Student ID:</label>
-                    <input type="text" id="assessment-student" class="form-input" required>
+        <input type="hidden" id="assessment-class">
 
-                    <label for="assessment-subject">Subject:</label>
+        <p>
+            **Subject:** <span id="assessment-subject-display">Loading...</span>
+        </p>
 
-                    <select id="assessment-subject" class="form-select">
-                        <option>Mathematics</option>
-                        <option>English</option>
-                        <option>Biology</option>
-                        <option>Physics</option>
-                    </select>
+        <input type="hidden" id="assessment-subject">
 
-                    <label for="assessment-type">Assessment Type:</label>
+        <label for="assessment-student">Student ID:</label>
+        <input type="text"
+               id="assessment-student"
+               class="form-input"
+               placeholder="Enter student ID"
+               required>
 
-                    <select id="assessment-type" class="form-select">
-                        <option>Test</option>
-                        <option>Assignment</option>
-                        <option>Final Exam</option>
-                    </select>
+        <label for="assessment-type">Assessment Type:</label>
 
-                    <label for="assessment-mark">Mark:</label>
-                    <input type="number"
-                           id="assessment-mark"
-                           class="form-input"
-                           min="0"
-                           max="100"
-                           required>
-                    <!-- AUTOMATIC LETTER GRADE -->
-                    <div class="grade-display">
+        <select id="assessment-type" class="form-select">
+            <option>Test</option>
+            <option>Assignment</option>
+            <option>Final Exam</option>
+        </select>
 
-                    <label>Calculated Grade:</label>
+        <label for="assessment-mark">Mark:</label>
+        <input type="number"
+               id="assessment-mark"
+               class="form-input"
+               min="0"
+               max="100"
+               required>
 
-                    <p id="calculated-grade">Enter a mark to see the grade.</p>
+        <div class="grade-display">
 
-                        </div>
+            <label>Calculated Grade:</label>
+            <p id="calculated-grade">Enter a mark to see the grade.</p>
 
-                    <button type="submit" class="btn btn-primary">Submit Result</button>
-                    
-                    <p id="assessment-message"></p>
+        </div>
 
-                </form>
+        <button type="submit" class="btn btn-primary">Submit Result</button>
 
+        <p id="assessment-message"></p>
 
-            </section>
+    </form>
+
+</section>
+
 
             <!-- SCHOOL ANNOUNCEMENTS -->
         <section class="dashboard-section announcements-section" id="teacher-announcements">
@@ -487,17 +527,14 @@
 
             </section>
 
+              <!-- NOTIFICATIONS -->
+            <section class="dashboard-section notifications-section" id="notifications">
 
-            <!-- PARENT REQUESTS -->
-            <section class="dashboard-section parent-requests-section" id="parent-requests">
+                <h3 class="section-title">My Notifications</h3>
 
-                <h3 class="section-title">Parent Messages and Meeting Requests</h3>
-
-                <p>View and respond to parent messages and meeting requests.</p>
-
-                <a href="communication.html" class="btn btn-secondary">
-                    Open Communication Center
-                </a>
+               <ul class="dashboard-list notification-list" id="teacher-notification-list">
+                 <!-- Notifications will appear here -->
+                </ul>
 
             </section>
 
@@ -583,7 +620,7 @@
 
 
           <!-- TEACHER FEEDBACK -->
-<section class="dashboard-section student-feedback-section" id="student-feedback">
+<section class="dashboard-section student-feedback-section" id="teacher-feedback-form">
 
     <h3 class="section-title">Teacher Feedback</h3>
 
@@ -667,10 +704,7 @@
 
             </section>
 
-           
-        </section>
-
-      <!-- MY PROFILE -->
+             <!-- MY PROFILE -->
 <section class="dashboard-section profile-section" id="my-profile">
     <h3 class="section-title">My Profile</h3>
 
@@ -682,19 +716,26 @@
 
         <div id="role-specific-profile"></div>
     </div>
+  
 </section>
-
-
-            <!-- NOTIFICATIONS -->
+        <!-- NOTIFICATIONS -->
             <section class="dashboard-section notifications-section" id="notifications">
 
                 <h3 class="section-title">My Notifications</h3>
 
-               <ul class="dashboard-list notification-list" id="notification-list">
+               <ul class="dashboard-list notification-list" id="student-notification-list">
                  <!-- Notifications will appear here -->
                 </ul>
 
             </section>
+
+           
+        </section>
+
+     
+
+
+           
 
 
         <!-- ================================= -->
@@ -723,132 +764,117 @@
             </section>
 
 
-            <!-- TEACHER VERIFICATION -->
-            <section class="dashboard-section teacher-verification-section" id="teacher-verification">
+         <!-- TEACHER VERIFICATION -->
+<section class="dashboard-section teacher-verification-section" id="teacher-verification">
 
-                <h3 class="section-title">Teacher Verification</h3>
+    <h3 class="section-title">Teacher Verification</h3>
 
-                <table class="data-table verification-table">
+    <p>Review registered teacher accounts and approve them.</p>
 
-                    <thead>
-                        <tr>
-                            <th>Teacher Name</th>
-                            <th>Teacher ID</th>
-                            <th>Subject</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+    <table class="data-table verification-table">
 
-                    <tbody>
+        <thead>
+            <tr>
+                <th>Teacher Name</th>
+                <th>Teacher ID</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
 
-                        <tr>
-                            <td>Abebe Kebede</td>
-                            <td>T102</td>
-                            <td>Mathematics</td>
-                            <td>Pending</td>
-                            <td>Review</td>
-                        </tr>
+        <tbody id="admin-teacher-verification">
+            <tr>
+                <td colspan="5">No teachers registered yet.</td>
+            </tr>
+        </tbody>
 
-                        <tr>
-                            <td>Meron Tadesse</td>
-                            <td>T103</td>
-                            <td>Biology</td>
-                            <td>Approved</td>
-                            <td>View</td>
-                        </tr>
+    </table>
 
-                    </tbody>
-
-                </table>
-
-            </section>
+</section>
 
 
-            <!-- PARENT VERIFICATION -->
-            <section class="dashboard-section parent-verification-section" id="parent-verification">
+          <!-- PARENT VERIFICATION -->
+<section class="dashboard-section parent-verification-section" id="parent-verification">
 
-                <h3 class="section-title">Parent Verification</h3>
+    <h3 class="section-title">Parent Verification</h3>
 
-                <p>Review parent requests to connect with student accounts.</p>
+    <p>Review registered parent accounts and approve their connection requests.</p>
 
-                <table class="data-table verification-table">
+    <table class="data-table verification-table">
 
-                    <thead>
-                        <tr>
-                            <th>Parent Name</th>
-                            <th>Student ID</th>
-                            <th>Relationship</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+        <thead>
+            <tr>
+                <th>Parent Name</th>
+                <th>Child Name</th>
+                <th>Student ID</th>
+                <th>Relationship</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
 
-                    <tbody>
+        <tbody id="admin-parent-verification">
+            <tr>
+                <td colspan="6">No parents registered yet.</td>
+            </tr>
+        </tbody>
 
-                        <tr>
-                            <td>Example Parent</td>
-                            <td>ST1025</td>
-                            <td>Mother</td>
-                            <td>Pending</td>
-                        </tr>
+    </table>
 
-                    </tbody>
-
-                </table>
-
-            </section>
+</section>
 
 
-            <!-- STUDENT AND TEACHER RECORDS -->
-            <section class="dashboard-section records-section" id="school-records">
+        <!-- STUDENT AND TEACHER RECORDS -->
+<section class="dashboard-section records-section" id="school-records">
 
-                <h3 class="section-title">Student and Teacher Records</h3>
+    <h3 class="section-title">Student and Teacher Records</h3>
 
-                <p>Manage student and teacher information.</p>
+    <p>View registered student and teacher information.</p>
 
-                <a href="#" class="text-link">View Student Records</a>
-                <br>
-                <a href="#" class="text-link">View Teacher Records</a>
+    <!-- STUDENT RECORDS -->
+    <h4>Registered Students</h4>
 
-            </section>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Student ID</th>
+                <th>Grade</th>
+                <th>Class</th>
+            </tr>
+        </thead>
 
+        <tbody id="admin-student-records">
+            <tr>
+                <td colspan="5">No student records available.</td>
+            </tr>
+        </tbody>
+    </table>
 
-            <!-- CLASS AND SUBJECT ASSIGNMENTS -->
-            <section class="dashboard-section assignments-section" id="class-subject-assignments">
+    <!-- TEACHER RECORDS -->
+    <h4>Registered Teachers</h4>
 
-                <h3 class="section-title">Class and Subject Assignments</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Teacher ID</th>
+                <th>Subject</th>
+                <th>Assigned Class</th>
+            </tr>
+        </thead>
 
-                <form action="#" method="post" class="dashboard-form" id="teacher-assignment-form">
+        <tbody id="admin-teacher-records">
+            <tr>
+                <td colspan="5">No teacher records available.</td>
+            </tr>
+        </tbody>
+    </table>
 
-                    <label for="assign-teacher">Teacher:</label>
-
-                    <select id="assign-teacher" class="form-select">
-                        <option>Abebe Kebede</option>
-                        <option>Meron Tadesse</option>
-                    </select>
-
-                    <label for="assign-subject">Subject:</label>
-
-                    <select id="assign-subject" class="form-select">
-                        <option>Mathematics</option>
-                        <option>English</option>
-                        <option>Biology</option>
-                        <option>Physics</option>
-                    </select>
-
-                    <label for="assign-class">Class:</label>
-
-                    <select id="assign-class" class="form-select">
-                        <option>Grade 10A</option>
-                        <option>Grade 10B</option>
-                    </select>
-
-                    <button type="submit" class="btn btn-primary">Assign Teacher</button>
-
-                </form>
-
-            </section>
-
+</section>
 
             <!-- SCHOOL ANNOUNCEMENTS -->
             <section class="dashboard-section announcement-management-section" id="announcement-management">
@@ -895,36 +921,44 @@
             </section>
 
 
-            <!-- PARENT ISSUES -->
-            <section class="dashboard-section parent-issues-section" id="parent-issues">
+          <!-- PARENT ISSUES -->
+<section class="dashboard-section parent-issues-section" id="parent-issues">
 
-                <h3 class="section-title">Parent Issues and Reports</h3>
+    <h3 class="section-title">Parent Issues and Reports</h3>
 
-                <table class="data-table parent-issues-table">
+    <table class="data-table parent-issues-table">
 
-                    <thead>
-                        <tr>
-                            <th>Parent</th>
-                            <th>Issue</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+        <thead>
+            <tr>
+                <th>Parent</th>
+                <th>Issue</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
 
-                    <tbody>
+        <tbody id="admin-parent-issues">
+            <tr>
+                <td colspan="5">No parent reports submitted yet.</td>
+            </tr>
+        </tbody>
 
-                        <tr>
-                            <td>Example Parent</td>
-                            <td>Incorrect Attendance</td>
-                            <td>December 22, 2026</td>
-                            <td>Pending</td>
-                        </tr>
+    </table>
 
-                    </tbody>
+</section>
 
-                </table>
+  <!-- NOTIFICATIONS -->
+            <section class="dashboard-section notifications-section" id="notifications">
+
+                <h3 class="section-title">My Notifications</h3>
+
+               <ul class="dashboard-list notification-list" id="admin-notification-list">
+                 <!-- Notifications will appear here -->
+                </ul>
 
             </section>
+
 
         </section>
 

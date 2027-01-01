@@ -20,20 +20,20 @@ The platform provides a central place where parents can follow student progress,
 
 ## Main Features
 
-- **User Access:** Login and registration interfaces for parents, teachers, students, and school administrators.
-- **Parent Dashboard:** View children's academic results, attendance, feedback, and announcements.
-- **Teacher Dashboard:** Manage student attendance, academic assessments, feedback, and parent requests.
-- **Student Dashboard:** View academic performance, attendance, timetables, feedback, and announcements.
-- **Administrator Dashboard:** Manage school records, teacher and parent verification, assignments, announcements, and reports.
-- **Communication Center:** Browse subject teachers, send messages, and request parent-teacher meetings.
+- **User Registration and Login:** Registration and login interfaces for parents, teachers, and students, with role-based access to dashboards.
+- **Parent Dashboard:** View children's academic results, attendance records, teacher feedback, and announcements.
+- **Teacher Dashboard:** Manage student attendance, enter academic assessments, calculate grades, and provide student feedback.
+- **Student Dashboard:** View academic results, attendance records, teacher feedback, and notifications.
+- **User Profiles:** Display account information and role-specific details.
+- **Communication Center:** Browse subject teachers, send messages, and submit parent-teacher meeting requests.
 - **Responsive Design:** Layouts designed to adapt to different screen sizes.
 
 ## Technologies Used
 
-- HTML5 – Website structure and content.
-- CSS3 – Styling, layout, and responsive design.
-
-**Note:** JavaScript functionality is planned for a later development stage.
+- **HTML5** – Website structure and content.
+- **CSS3** – Styling, layout, and responsive design.
+- **JavaScript** – Form validation, user interactions, registration and login logic, dashboard functionality, and data management.
+- **Browser Local Storage** – Stores demo user accounts, academic records, attendance, feedback, and other prototype data.
 
 ## Project Structure
 
@@ -48,6 +48,9 @@ schoolconnect/
 │
 ├── css/
 │   └── styles.css
+│
+├── js/
+│   └── script.js
 │
 ├── images/
 │   ├── image1.jpg
@@ -65,26 +68,33 @@ schoolconnect/
 
 1. Download or clone this repository.
 2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in a web browser.
-4. Navigate through the website using the navigation menu.
+3. Open the project using the Live Server extension.
+4. Launch `index.html` in the browser.
+5. Register a demo account or log in using an existing account.
+6. Navigate through the website using the navigation menu.
 
-No additional software or server setup is currently required to view the HTML and CSS pages.
+No external database is required to run the current prototype.
 
 ## Project Status
 
-SchoolConnect is currently under development.
+SchoolConnect is currently a functional frontend prototype developed as an academic web development project.
 
-The current version focuses on the HTML structure and CSS design. JavaScript functionality and backend integration are planned for future development.
+The current version includes HTML structure, CSS styling, and JavaScript functionality for user registration, login, role-based dashboards, academic assessments, attendance management, feedback, and other interactions.
 
-The current website is a frontend prototype. Login, registration, messaging, data storage, and user verification are not yet connected to a real backend.
+The application uses browser Local Storage to save demonstration data. This means registered accounts and records are available only in the browser and on the device where they were created.
+
+The project is not yet connected to a centralized backend or database. Therefore, it does not provide real multi-device data synchronization or production-level user authentication and security.
+
+Some administrative and communication features are still prototype interfaces and may require further development.
 
 ## Future Improvements
 
-- Add JavaScript functionality and form validation.
-- Implement role-based navigation and dashboard interactions.
-- Integrate a database for student and school records.
-- Implement secure user authentication and authorization.
-- Add real-time messaging and notifications.
+- Develop a backend system and integrate a centralized database.
+- Implement secure server-side authentication and authorization.
+- Enable communication and data sharing across different devices.
+- Develop complete messaging and meeting management functionality.
+- Complete administrative management and verification features.
+- Add real-time notifications.
 - Support additional languages, including Amharic.
 
 ## Project Scope
